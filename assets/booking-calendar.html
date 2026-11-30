@@ -814,8 +814,24 @@
         ['Balance due', fmtDollars(balanceCents)]
       );
     }
+    // Where a website client came from: first tagged visit, the last one if different,
+    // and whether a Google ad click (with its click ID) is on file. Older engine
+    // versions don't send these, so the rows only appear once it does.
+    const sourceRows = [];
+    if (b.source === 'wp' && b.traffic_source !== undefined) {
+      sourceRows.push(['Came from', b.traffic_source || 'Direct / untagged']);
+      if (b.traffic_source_last) sourceRows.push(['Last visit from', b.traffic_source_last]);
+      const adSaid = /Google Ads/.test(`${b.traffic_source || ''} ${b.traffic_source_last || ''}`);
+      if (b.google_ad_click && !adSaid) {
+        const when = b.google_ad_click_at
+          ? new Date(b.google_ad_click_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'Pacific/Honolulu' })
+          : '';
+        sourceRows.push(['Google Ads click', `Yes${when ? `, ${when}` : ''} (click ID saved)`]);
+      }
+    }
     rows.push(
       ['Booking reference', b.booking_reference || `#${b.id}`],
+      ...sourceRows,
       ...(b.source === 'wp' && b.team_notes ? [['Notes', b.team_notes]] : []),
       ...(b.source === 'acuity' && b.notes ? [['Acuity notes', b.notes]] : []),
       ...(b.source === 'airbnb' && b.notes ? [['Airbnb notes', b.notes]] : [])
