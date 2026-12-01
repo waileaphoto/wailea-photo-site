@@ -637,7 +637,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.titleEl.textContent = name;
       // Wedding bookings repeat the package and price the ads and pages promise.
       const offer = {
-        'wedding-elopement': T('Maui beach wedding package · $2,995 all-inclusive, tax included · $100 deposit today'),
+        'wedding-elopement': T('Maui beach wedding package · $2,995 all-inclusive, tax included (2026 dates $2,599) · $100 deposit today'),
         'elopement-photography': T('Elopement photography · from $995 · $100 deposit today'),
       }[slug];
       this.offerEl.textContent = offer || '';
