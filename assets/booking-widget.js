@@ -353,6 +353,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           this.header = el('div', {}, [
             el('div', { class: 'wbw-eyebrow' }, [T('BOOK YOUR SESSION')]),
             this.titleEl = el('h1', { class: 'wbw-title' }, ['']),
+            this.offerEl = el('p', { class: 'wbw-offer', hidden: 'hidden' }, ['']),
           ]),
           this.stepDate = this.buildDateStep(),
           this.stepDetails = this.buildDetailsStep(),
@@ -634,6 +635,13 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.conditionsNote.innerHTML = '';
       clearInterval(this.freeHoldTimer);
       this.titleEl.textContent = name;
+      // Wedding bookings repeat the package and price the ads and pages promise.
+      const offer = {
+        'wedding-elopement': T('Maui beach wedding package · $2,995 all-inclusive, tax included · $100 deposit today'),
+        'elopement-photography': T('Elopement photography · from $995 · $100 deposit today'),
+      }[slug];
+      this.offerEl.textContent = offer || '';
+      this.offerEl.hidden = !offer;
       this.showStep('date');
       this.dateError.textContent = '';
       this.overlay.hidden = false;
