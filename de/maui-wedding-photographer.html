@@ -47,7 +47,7 @@
       "name": "Helfen Sie bei der Heiratslizenz für Hawaii?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Derick Sebastian, unser Trauredner, begleitet Sie durch Ihre Heiratslizenz für Hawaii. Sobald Ihre Anzahlung eingegangen ist, arrangieren wir ein Beratungsgespräch mit ihm, um alles zu klären und Ihre Zeremonie zu planen. Die Gebühr des Bundesstaats Hawaii von $65 für die Lizenz zahlen Sie selbst."
+        "text": "Ja. Derick Sebastian, unser Trauredner, begleitet Sie durch die hawaiianische Heiratslizenz. Sobald Ihre Anzahlung eingegangen ist, vereinbaren wir ein Gespräch mit ihm, um alles zu klären und Ihre Zeremonie zu planen. Sie beantragen die Lizenz online und zahlen die staatliche Gebühr von $65, danach holen Sie die Lizenz gemeinsam, persönlich mit Lichtbildausweis, innerhalb von 30 Tagen nach Ihrer Zeremonie bei einer Vergabestelle ab."
       }
     },
     {
@@ -487,6 +487,19 @@
 .wd .wd-tarank .tr-s{font-family:var(--wsc);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#14110f;margin-top:3px}
 @media (max-width:820px){.wd .wd-tarank{border-radius:18px;padding:12px 16px 12px 12px}.wd .wd-tarank img{width:66px}.wd .wd-tarank .tr-t{font-size:18px}.wd .wd-tarank .tr-s{letter-spacing:.14em;white-space:nowrap}}
 .wd .wd-elope-pill-wrap{display:flex;justify-content:center;padding:0 20px 10vh}
+.wd .wd-choose{max-width:1000px;margin:0 auto;padding-block:4vh 6vh}
+.wd .wd-choose>h2{font:300 clamp(34px,4vw,54px)/1.08 var(--wserif);text-align:center;text-wrap:balance}
+.wd .wd-choose>h2 em{font-weight:300}
+.wd .wd-ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.wd .wd-ch{background:#fff;border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:12px}
+.wd .wd-ch h3{font:400 28px/1.15 var(--wserif)}
+.wd .wd-ch .wd-ch-amt{font:400 46px/1 var(--wserif)}
+.wd .wd-ch .wd-ch-amt small{font:500 11px/1 var(--wsans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-left:8px;vertical-align:middle}
+.wd .wd-ch ul{list-style:none;display:grid;gap:8px;border-top:1px solid var(--line);padding:16px 0 0;margin:0}
+.wd .wd-ch li{padding-left:22px;position:relative;color:var(--dim)}
+.wd .wd-ch li:before{content:"·";position:absolute;left:6px;color:var(--gold);font-weight:700}
+.wd .wd-ch .wd-ctas{margin-top:auto;padding-top:10px}
+@media (max-width:760px){.wd .wd-ch-grid{grid-template-columns:1fr}.wd .wd-ch{padding:24px}}
 .wd .wd-elope-pill{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;align-items:center;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:14px 26px;font:400 19px/1.3 var(--wserif);background:#fff;box-shadow:0 10px 26px rgba(43,40,37,.08);transition:background .3s,color .3s}
 .wd .wd-elope-pill span{font:500 12px/1 var(--wsans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .wd .wd-elope-pill:hover{background:var(--ink);color:var(--paper)}.wd .wd-elope-pill:hover span{color:#f1c9a8}
@@ -511,6 +524,7 @@
 </style>
 
 <link rel="stylesheet" href="/assets/luxe-theme.css?v=20261107e" data-ed>
+
 
 
 
@@ -647,7 +661,36 @@
   </ol>
   <div class="wd-ctas"><a class="wd-btn wd-solid" href="/de/pricing?openBooking=wedding-elopement">Sichern Sie sich Ihren Termin · $100 Anzahlung</a></div>
 </section>
-<div class="wd-elope-pill-wrap" style="gap:14px;flex-wrap:wrap"><a class="wd-elope-pill" href="/de/maui-signature-wedding">Zwei Fotografen, Kodak-Film, drei Stunden? <span>The Signature Wedding · $4,800 →</span></a><a class="wd-elope-pill" href="/de/maui-elopement-photographer">Suchen Sie nur eine einfache Hochzeit zu zweit? <span>Hochzeiten ab $995 ansehen →</span></a></div>
+<section class="wd-choose wd-wrap" id="choose" aria-labelledby="ch-h">
+  <h2 id="ch-h">Welche Hochzeit <em>passt</em> zu Ihnen?</h2>
+  <div class="wd-ch-grid">
+    <div class="wd-ch">
+      <span class="sc">am besten für eine kleine Hochzeit</span>
+      <h3>Die Wailea-Hochzeit</h3>
+      <div class="wd-ch-amt">$2.995<small>Inkl. Steuer</small></div>
+      <ul>
+        <li>Ein Fotograf, 1,5 Stunden</li>
+        <li>200+ bearbeitete Bilder in 24–48 Stunden</li>
+        <li>Trauredner, Brautstrauß, Leis und Blumenbogen</li>
+        <li>Bis zu 15 Gäste</li>
+      </ul>
+      <div class="wd-ctas"><a class="wd-btn wd-solid" href="/de/pricing?openBooking=wedding-elopement">Online buchen · $100 Anzahlung</a></div>
+    </div>
+    <div class="wd-ch">
+      <span class="sc">am besten für mehr Leistung</span>
+      <h3>Die Signature Hochzeit</h3>
+      <div class="wd-ch-amt">$4,800<small>Inklusive Steuern</small></div>
+      <ul>
+        <li>Zwei Fotografen, 3 Stunden</li>
+        <li>Leica digital und Kodak Schwarzweißfilm</li>
+        <li>Hochwertigere Blumendekoration mit Video-Reels</li>
+        <li>Bis zu 30 Gäste · Leinenalbum zum Weitervererben</li>
+      </ul>
+      <div class="wd-ctas"><a class="wd-btn" href="/de/maui-signature-wedding">Die Signature-Hochzeit ansehen</a></div>
+    </div>
+  </div>
+</section>
+<div class="wd-elope-pill-wrap" style="gap:14px;flex-wrap:wrap"><a class="wd-elope-pill" href="/de/maui-elopement-photographer">Suchen Sie nur eine einfache Hochzeit zu zweit? <span>Hochzeiten ab $995 ansehen →</span></a></div>
 <section class="wd-reviews wd-wrap bts" aria-labelledby="rv-h"><video class="bts-vid" autoplay muted loop playsinline preload="none" poster="/assets/video/wedding-bts-poster.jpg" aria-hidden="true"><source src="/assets/video/wedding-bts-540.mp4" type="video/mp4" media="(max-width:760px)"><source src="/assets/video/wedding-bts-1080.mp4" type="video/mp4"></video><div class="wd-reviews-in">
   <h2 id="rv-h">Was Paare über uns <em>sagen</em></h2>
   <div class="wd-stars" aria-label="Fünf Sterne">★★★★★</div>
@@ -664,7 +707,7 @@
 <details class="faq-item" open><summary>Was kostet eine Hochzeit auf Maui mit Wailea Photo?</summary><p>Unser Rundum-sorglos-Hochzeitspaket kostet $2.995, inkl. Steuer: Eine Anzahlung von $100 sichert Ihren Termin, der restliche Betrag beträgt $2.895. Enthalten sind ein hawaiianischer Trauredner, ein klassischer Brautstrauß, Leis und ein Blumenbogen von unserer hauseigenen Floristin, 1,5 Stunden Fotografie mit 200+ bearbeiteten Bildern, geliefert innerhalb von 24–48 Stunden, die Strandgenehmigung, eine Haftpflichtversicherung und eine Live-Übertragung für Familie und Freunde. <a href="/de/maui-wedding-cost">So vergleicht sich das mit anderen Maui-Paketen →</a></p></details>
 <details class="faq-item"><summary>Was beinhaltet das Hochzeitspaket?</summary><p>Trauredner/in, Blumenschmuck (Brautstrauß, Leis und Bogen), 1,5 Stunden Fotografie mit über 200 bearbeiteten Bildern, Strandgenehmigung, Haftpflichtversicherung und ein Live-Streaming-Setup mit Ihrem Handy sowie unserem Stativ und Mikrofonen. Blumen-Upgrades sind erhältlich, und beim Kauf aufwendigerer Blumenarrangements von Mya sind Video-Reels inklusive.</p></details><details class="faq-item"><summary>Können wir mehr Zeit oder ein Video dazubuchen?</summary><p>Ja. Zusätzliche Fotobegleitung kostet $450 pro Stunde, bis zu 3 Stunden. Video-Reels sind inklusive, wenn Sie erweiterte Blumenarrangements bei Mya, unserer hauseigenen Floristin, buchen.</p></details>
 <details class="faq-item"><summary>Wie viele Gäste können wir mitbringen?</summary><p>Das Paket umfasst bis zu 15 Gäste. Jeder weitere Gast kostet $20. Hochzeiten am Strand sind auf 30 Gäste begrenzt; Hochzeiten auf Privatgrundstück können bis zu 100 Gäste haben.</p></details>
-<details class="faq-item"><summary>Helfen Sie bei der Heiratslizenz für Hawaii?</summary><p>Ja. Derick Sebastian, unser Trauredner, begleitet Sie durch Ihre Heiratslizenz für Hawaii. Sobald Ihre Anzahlung eingegangen ist, arrangieren wir ein Beratungsgespräch mit ihm, um alles zu klären und Ihre Zeremonie zu planen. Die Gebühr des Bundesstaats Hawaii von $65 für die Lizenz zahlen Sie selbst.</p></details>
+<details class="faq-item"><summary>Helfen Sie bei der Heiratslizenz für Hawaii?</summary><p>Ja. Derick Sebastian, unser Trauredner, begleitet Sie durch die hawaiianische Heiratslizenz. Sobald Ihre Anzahlung eingegangen ist, vereinbaren wir ein Gespräch mit ihm, um alles zu klären und Ihre Zeremonie zu planen. Sie beantragen die Lizenz online und zahlen die staatliche Gebühr von $65, danach holen Sie die Lizenz gemeinsam, persönlich mit Lichtbildausweis, innerhalb von 30 Tagen nach Ihrer Zeremonie bei einer Vergabestelle ab.</p></details>
 <details class="faq-item"><summary>Können wir bei unserer Strandhochzeit Stühle haben?</summary><p>Nicht am Strand: Die staatlichen Genehmigungsregeln erlauben keine Stühle bei Strandhochzeiten. Bei Hochzeiten auf Privatgrundstück sind Stühle kein Problem.</p></details>
 <details class="faq-item"><summary>Was ist, wenn der Sonnenuntergang bewölkt ist?</summary><p>Wir lieben Wolken. Sie mildern das Licht und lassen Hauttöne weicher wirken, und einige unserer schönsten Hochzeitsbilder entstehen an teilweise bewölkten Abenden. Ein bewölkter Sonnenuntergang ist kein Grund für eine Verschiebung – Regen schon.</p></details>
 <details class="faq-item"><summary>Was passiert, wenn es regnet?</summary><p>Falls es regnet, versuchen wir, Ihre Hochzeit zu verschieben. Deshalb empfehlen wir, sie früh in Ihrer Reise statt am letzten Tag zu planen, damit noch Spielraum bleibt.</p></details>
