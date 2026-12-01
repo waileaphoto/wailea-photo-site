@@ -10,6 +10,16 @@
   // "Wedding booking (deposit paid)" conversion for the Maui Wedding Package campaign.
   const ADS_ID = 'AW-17065141251';
   const ADS_WEDDING_BOOKING = 'AW-17065141251/U1TKCPWrlbIdEIPIpck_';
+  // Lead conversions (secondary actions in Google Ads, reported under "All conv."):
+  // a tap on a phone, text or email link or a submitted inquiry, and the start of a booking.
+  const ADS_CONTACT = 'AW-17065141251/2MWHCJHT3cIdEIPIpck_';
+  const ADS_BOOKING_START = 'AW-17065141251/TALHCJTT3cIdEIPIpck_';
+  const adsSent = {};
+  function adsLead(sendTo) {
+    if (adsSent[sendTo]) return;
+    adsSent[sendTo] = true;
+    window.gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'USD' });
+  }
   window.gtag('config', ADS_ID);
 
   const tag = document.createElement('script');
@@ -20,6 +30,9 @@
   window.waileaTrack = function (eventName, parameters) {
     const params = parameters || {};
     window.gtag('event', eventName, params);
+
+    if (eventName === 'contact_us') adsLead(ADS_CONTACT);
+    if (eventName === 'booking_start') adsLead(ADS_BOOKING_START);
 
     if (eventName === 'purchase' && (params.session_type === 'wedding-elopement' || params.session_type === 'elopement-photography')) {
       window.gtag('event', 'conversion', {
@@ -86,6 +99,15 @@
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link) return;
+    const contact = /^(tel|sms|mailto):/i.exec(link.getAttribute('href') || '');
+    if (contact) {
+      window.waileaTrack('contact_click', {
+        method: contact[1].toLowerCase(),
+        link_location: window.location.pathname,
+      });
+      adsLead(ADS_CONTACT);
+      return;
+    }
     const experience = link.getAttribute('data-analytics-content');
     if (experience) {
       window.waileaTrack('select_content', {
