@@ -19,8 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Preload Hero Assets -->
-  <link rel="preload" as="image" href="assets/senior/senior-hero-16x9.jpg" media="(min-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/senior/senior-hero-4x5.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/senior/senior-hero-4x5.webp" fetchpriority="high">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
@@ -65,6 +64,79 @@
   }
   </script>
 
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does a Maui senior portrait session cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Senior portraits use our regular sessions, so prices match our Sessions & Pricing page: Sunrise with Max from $299, Turquoise + Water from $399, First Half of Sunset from $450, Last Half of Sunset from $550 and The Large Family Legacy from $1,200. Sessions are priced for up to five people; your exact price appears when you choose a date and time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to book a special senior session?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Senior portraits are not a separate session. Any of our sessions can be a senior session. Choose the one you like and mention it’s for senior photos when you book."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are senior portraits photographed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On the beaches of Wailea, Makena and South Maui. Sunrise with Max is at Wailea Beach next to the Four Seasons, and Turquoise + Water is at Kanahā Beach Park. For sunset sessions, your booking details tell you which beach to meet at. Another beach can sometimes be arranged for a travel fee."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long is the session, and how many photos do we get?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sunrise with Max is 20 minutes with 25+ images. First Half and Last Half of Sunset are each a half hour with 50+ images. Turquoise + Water is 45 minutes with 50+ images, and The Large Family Legacy is one hour with 100+ images."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When will we receive the photos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your hand-edited, high-resolution gallery is delivered within 24 to 72 hours, with full print rights."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can parents, siblings or friends be in some photos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Family members are welcome to watch and to join for a few frames together. Sessions are priced for up to five people, and larger parties are welcome. For ten or more, see The Large Family Legacy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you retouch skin or change body shape?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We edit color and brightness so the light looks the way it felt. We don’t smooth skin or reshape anyone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if it rains?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We’ll do everything we can to reschedule, which is why we suggest booking early in your trip. The deposit isn’t refundable, because it pays for your Hawaii State photography permit."
+   }
+  }
+ ]
+}
+  </script>
+
   <!-- Google Fonts & Stylesheets -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,101 +144,184 @@
   <link rel="stylesheet" href="assets/site.css?v=20261107d"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-latin-300-normal.woff2" crossorigin data-ed><link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-300-normal.woff2" crossorigin data-ed><link rel="stylesheet" href="assets/concierge-widget.css" data-ed><link rel="stylesheet" href="assets/editorial.css?v=20261107a" data-ed>
 
   <style>
-    /* Hero Container Setup */
-    .page-hero-responsive {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      display: flex;
-      align-items: flex-start;
-      padding: 36px 24px;
-      box-sizing: border-box;
-      overflow: hidden;
-      background-color: #171716;
-    }
+    /* ===== Senior portrait guide: editorial layout (scoped to .sr) ===== */
+    .sr{--sr-bg:var(--bone,#fbf8f3);--sr-alt:var(--linen,#f3ede3);--sr-ink:var(--lx-ink,#24201c);--sr-mute:var(--taupe,#857a6d);--sr-line:var(--hair,rgba(36,32,28,.14));--sr-brass:var(--brass,#a8865a);--sr-dark:#1d1a17;
+      --sr-serif:"Cormorant","Cormorant Garamond",Georgia,serif;--sr-sans:"Jost","Helvetica Neue",Arial,sans-serif;
+      background:var(--sr-bg);color:var(--sr-ink);font-family:var(--sr-sans);font-weight:300}
+    .sr *{box-sizing:border-box}
+    .sr h1,.sr h2,.sr h3{font-family:var(--sr-serif);font-weight:400;color:var(--sr-ink);letter-spacing:0;text-transform:none;margin:0}
+    .sr h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02}
+    .sr h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.08}
+    .sr h3{font-size:1.5rem;line-height:1.2}
+    .sr p{font-size:1.02rem;line-height:1.75;margin:0}
+    .sr a{color:inherit;text-decoration-color:var(--sr-brass);text-underline-offset:3px}
+    .sr-kicker{font:500 11px/1.2 var(--sr-sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--sr-brass)!important;margin:0 0 18px!important}
+    .sr-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .sr-section{max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,136px) clamp(22px,5vw,56px)}
+    .sr-head{max-width:720px;margin:0 0 clamp(36px,5vw,56px)}
+    .sr-head p:not(.sr-kicker){margin-top:20px;color:#4a433b}
 
-    @media (min-width: 768px) {
-      .page-hero-responsive {
-        aspect-ratio: 16 / 9;
-        padding: 56px 48px;
-      }
-    }
+    /* buttons */
+    .sr-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .sr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--sr-ink);border-radius:999px;background:var(--sr-ink);color:#fff!important;font:500 12px/1 var(--sr-sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+    .sr-btn:hover{background:transparent;color:var(--sr-ink)!important}
+    .sr-btn-ghost{background:transparent;color:var(--sr-ink)!important}
+    .sr-btn-ghost:hover{background:var(--sr-ink);color:#fff!important}
+    .sr-btn-light{background:#fff;border-color:#fff;color:var(--sr-ink)!important}
+    .sr-btn-light:hover{background:transparent;color:#fff!important}
+    .sr-btn-ghost-light{background:transparent;border-color:rgba(255,255,255,.6);color:#fff!important}
+    .sr-btn-ghost-light:hover{background:#fff;color:var(--sr-ink)!important}
+    .sr-btn:focus-visible,.sr button:focus-visible,.sr a:focus-visible{outline:2px solid var(--sr-brass);outline-offset:3px}
 
-    .page-hero-responsive picture,
-    .page-hero-responsive picture img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover !important;
-      z-index: 0;
-    }
+    /* hero */
+    .sr-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1320px;margin:0 auto;padding:calc(var(--lx-bar,62px) + clamp(40px,6vw,88px)) clamp(22px,5vw,56px) clamp(56px,7vw,96px)}
+    .sr-lede{font-size:1.15rem!important;max-width:520px;margin-top:26px!important;color:#4a433b}
+    .sr-byline{margin-top:36px!important;font:500 11px/1.4 var(--sr-sans)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--sr-mute)}
+    .sr-hero-img{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sr-alt)}
+    .sr-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
 
-    /* Hero Gradient Overlay */
-    .page-hero-responsive::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(23, 23, 22, 0.75) 0%, rgba(23, 23, 22, 0.3) 50%, rgba(23, 23, 22, 0) 80%);
-      z-index: 1;
-    }
+    /* glance */
+    .sr-glance{border-top:1px solid var(--sr-line);border-bottom:1px solid var(--sr-line);background:var(--sr-alt)}
+    .sr-glance dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin:0 auto;padding:0 clamp(22px,5vw,56px)}
+    .sr-glance dl>div{padding:28px 18px 26px 0;border-right:1px solid var(--sr-line);padding-left:18px}
+    .sr-glance dl>div:first-child{padding-left:0}
+    .sr-glance dl>div:last-child{border-right:0}
+    .sr-glance dt{font:500 10.5px/1.2 var(--sr-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sr-brass);margin-bottom:10px}
+    .sr-glance dd{margin:0;font-family:var(--sr-serif);font-size:1.22rem;line-height:1.3}
 
-    .page-hero-responsive .hero-content-wrapper {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-    }
+    /* gallery / slideshow */
+    .sr-gallery{max-width:1400px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(0px,3vw,40px) clamp(40px,6vw,72px)}
+    .sr-gallery .sr-head{padding:0 clamp(22px,3vw,16px);margin-left:auto;margin-right:auto;text-align:center}
+    .sr-show{position:relative;background:var(--sr-dark);aspect-ratio:3/2;max-height:84vh;width:100%;overflow:hidden;outline:none;touch-action:pan-y}
+    .sr-show:focus-visible{outline:2px solid var(--sr-brass);outline-offset:4px}
+    .sr-track{position:absolute;inset:0}
+    .sr-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+    .sr-slide.is-active{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+    .sr-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+    .sr-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;text-align:center;font:400 1.15rem/1.3 var(--sr-serif);font-style:italic;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.42));pointer-events:none}
+    .sr-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(29,26,23,.28);color:#fff;cursor:pointer;opacity:.75;transition:opacity .25s,background .25s;backdrop-filter:blur(4px)}
+    .sr-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+    .sr-nav:hover,.sr-nav:focus-visible{opacity:1;background:rgba(29,26,23,.6)}
+    .sr-prev{left:clamp(10px,2vw,24px)}.sr-next{right:clamp(10px,2vw,24px)}
+    .sr-bar{display:flex;align-items:center;gap:18px;max-width:1240px;margin:18px auto 0;padding:0 clamp(22px,3vw,16px)}
+    .sr-play{flex:none;width:38px;height:38px;border:1px solid var(--sr-line);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--sr-ink)}
+    .sr-ico-pause{width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+    .sr-ico-play{display:none;width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+    .sr-play.is-paused .sr-ico-pause{display:none}.sr-play.is-paused .sr-ico-play{display:block}
+    .sr-count{flex:none;font:500 12px/1 var(--sr-sans)!important;letter-spacing:.14em;color:var(--sr-mute)}
+    .sr-dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;margin-left:auto}
+    .sr-dot{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+    .sr-dot::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--sr-line);transition:background .25s,transform .25s}
+    .sr-dot.is-active::after{background:var(--sr-ink);transform:scale(1.4)}
 
-    /* H1 Typography matched explicitly to H2 section standards */
-    .page-hero-responsive h1 {
-      font-family: "Cormorant", Georgia, serif !important;
-      font-size: clamp(2.2rem, 5vw, 3.2rem) !important;
-      font-weight: 500 !important;
-      line-height: 1.15 !important;
-      color: #ffffff !important;
-      margin: 8px 0 0 !important;
-      letter-spacing: -0.01em !important;
-    }
+    /* feel */
+    .sr-beats,.sr-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);counter-reset:none}
+    .sr-beats li,.sr-steps li{border-top:1px solid var(--sr-ink);padding-top:22px}
+    .sr-num{display:block;font:400 1rem/1 var(--sr-serif);font-style:italic;color:var(--sr-brass);margin-bottom:16px}
+    .sr-beats h3,.sr-steps h3{margin-bottom:12px}
+    .sr-beats p,.sr-steps p{color:#4a433b}
 
-    /* Hero Subtitle matched to body paragraph standards */
-    .hero-subtitle {
-      font-family: "Jost", system-ui, -apple-system, sans-serif !important;
-      font-size: 0.98rem !important;
-      line-height: 1.6 !important;
-      font-weight: 400 !important;
-      color: rgba(255, 255, 255, 0.92) !important;
-      margin-top: 14px !important;
-    }
+    /* sessions */
+    .sr-sessions{max-width:none;background:var(--sr-alt)}
+    .sr-sessions>*{max-width:1240px;margin-left:auto;margin-right:auto}
+    .sr-sessions .sr-head{margin-left:max(0px,calc((100% - 1240px)/2))}
+    .sr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sr-line);border:1px solid var(--sr-line)}
+    .sr-card{display:flex;flex-direction:column;gap:8px;padding:clamp(26px,3vw,38px);background:var(--sr-bg);text-decoration:none;transition:background .25s}
+    .sr-card:hover{background:#fff}
+    @media (min-width:761px){.sr-card:last-child{grid-column:span 2}}
+    .sr-card-k{font:500 10.5px/1.2 var(--sr-sans)!important;letter-spacing:.18em;text-transform:uppercase;color:var(--sr-brass)}
+    .sr-card h3{font-size:1.7rem;margin-top:6px}
+    .sr-price{font-family:var(--sr-serif)!important;font-size:1.35rem!important;line-height:1.2!important}
+    .sr-meta{font-size:.86rem!important;letter-spacing:.06em;color:var(--sr-mute);margin-bottom:8px!important}
+    .sr-card p:last-child{color:#4a433b;font-size:.97rem}
 
-    .hero-byline {
-      margin-top: 18px !important;
-      font-family: "Jost", system-ui, -apple-system, sans-serif !important;
-      font-size: 11px !important;
-      font-weight: 600 !important;
-      line-height: 1 !important;
-      letter-spacing: 0.12em !important;
-      text-transform: uppercase !important;
-      color: rgba(255, 255, 255, 0.75) !important;
-    }
+    /* prepare */
+    .sr-prepare{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+    .sr-prepare-img{position:sticky;top:calc(var(--lx-bar,62px) + 24px);aspect-ratio:3/4;overflow:hidden;background:var(--sr-alt)}
+    .sr-prepare-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .sr-prepare-copy h2{margin-bottom:28px}
+    .sr-list{list-style:none;margin:0;padding:0}
+    .sr-list li{padding:18px 0;border-top:1px solid var(--sr-line);line-height:1.7;font-size:1.02rem}
+    .sr-list strong{font-weight:500}
+    .sr-list-tight li{padding:12px 0}
+    .sr-sub{margin:48px 0 10px!important;font-size:1.7rem!important}
 
-    /* Custom Component Extensions */
-    .location-note { margin: 28px 0 0; padding: 22px 24px; border-left: 2px solid #b69557; background: #f3ecdf; }
-    .location-note strong { display: block; margin-bottom: 7px; font: 600 11px/1.2 "Jost", sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-    .map-actions { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .map-actions a { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 5px; color: #fff; font: 600 12px/1 "Jost", sans-serif; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-    .map-google { background: #3f76d3; } .map-apple { background: #171716; }
-    .arrival-list { margin: 20px 0 0; padding: 0; list-style: none; }
-    .arrival-list li { padding: 14px 0; border-top: 1px solid rgba(23, 23, 22, .15); }
-    .arrival-list strong { font-weight: 600; }
-    /* Senior guide: intro, session list and slideshow */
-    .sr-intro{max-width:760px;margin:0 auto;padding:clamp(56px,8vw,96px) 24px 32px}
-    .sr-intro p{font-size:1.06rem;line-height:1.75}
-    .sr-sessions{margin:22px 0 0;padding:0;list-style:none}
-    .sr-sessions li{padding:14px 0;border-top:1px solid rgba(23,23,22,.15);line-height:1.6}
-    .sr-sessions a{font-weight:600}
-    .sr-show-wrap{padding:8px 0 clamp(48px,7vw,84px)}
-    .sr-caption{max-width:760px;margin:14px auto 0;padding:0 24px;text-align:center;font-size:.9rem;opacity:.7}
-    .imp-slideshow{position:relative;height:min(84vh,860px);overflow:hidden;background:#171716}.imp-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.1s ease}.imp-slideshow img.is-active{opacity:1}.imp-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;cursor:pointer;background:rgba(23,23,22,.42);color:#fff;font-size:22px;line-height:1;backdrop-filter:blur(4px);transition:background .25s ease,transform .25s ease}.imp-nav:hover{background:rgba(23,23,22,.78);transform:translateY(-50%) scale(1.06)}.imp-nav:focus-visible{outline:2px solid #fff;outline-offset:3px}.imp-prev{left:clamp(10px,2.5vw,28px)}.imp-next{right:clamp(10px,2.5vw,28px)}.imp-dots{position:absolute;left:0;right:0;bottom:18px;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0 60px}.imp-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.42);transition:background .25s ease,transform .25s ease}.imp-dot.is-active{background:#fff;transform:scale(1.35)}@media(prefers-reduced-motion:reduce){.imp-slideshow img{transition:none}}@media(max-width:760px){.imp-slideshow{height:min(70vh,600px)}.imp-nav{width:42px;height:42px;font-size:19px}.imp-dots{gap:7px;padding:0 50px}.imp-dot{width:6px;height:6px}}
+    /* outfits */
+    .sr-outfit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+    .sr-outfit-grid figure{margin:0}
+    .sr-outfit-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sr-alt)}
+    .sr-outfit-grid figcaption{padding-top:22px}
+    .sr-outfit-grid h3{margin-bottom:10px}
+    .sr-outfit-grid p{color:#4a433b}
+
+    /* places */
+    .sr-where{border-top:1px solid var(--sr-line)}
+    .sr-places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+    .sr-places li{border-top:1px solid var(--sr-ink);padding-top:20px}
+    .sr-places h3{font-size:1.4rem;margin-bottom:8px}
+    .sr-places p{color:#4a433b;font-size:.97rem;margin-bottom:14px!important}
+    .sr-places a{font:500 11px/1.4 var(--sr-sans);letter-spacing:.14em;text-transform:uppercase}
+
+    /* included */
+    .sr-included{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+    .sr-included-copy>p:not(.sr-kicker){margin-top:22px;color:#4a433b}
+    .sr-checks{list-style:none;margin:30px 0 0;padding:0}
+    .sr-checks li{position:relative;padding:13px 0 13px 28px;border-top:1px solid var(--sr-line);line-height:1.6}
+    .sr-checks li::before{content:"";position:absolute;left:2px;top:21px;width:12px;height:6px;border-left:1.5px solid var(--sr-brass);border-bottom:1.5px solid var(--sr-brass);transform:rotate(-45deg)}
+    .sr-included-img{aspect-ratio:4/5;overflow:hidden;background:var(--sr-alt)}
+    .sr-included-img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+
+    /* book */
+    .sr-book{background:var(--sr-alt);max-width:none}
+    .sr-book>*{max-width:1240px;margin-left:auto;margin-right:auto}
+    .sr-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sr-help{margin:40px auto 0!important;color:var(--sr-mute)}
+
+    /* faq */
+    .sr-faq{max-width:900px}
+    .sr-faq-item{border-top:1px solid var(--sr-line)}
+    .sr-faq-item:last-of-type{border-bottom:1px solid var(--sr-line)}
+    .sr-faq-item summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font:400 1.35rem/1.3 var(--sr-serif)}
+    .sr-faq-item summary::-webkit-details-marker{display:none}
+    .sr-faq-item summary::after{content:"+";position:absolute;right:4px;top:22px;font:300 1.5rem/1 var(--sr-sans);color:var(--sr-brass);transition:transform .25s}
+    .sr-faq-item[open] summary::after{transform:rotate(45deg)}
+    .sr-faq-item p{padding:0 0 26px;color:#4a433b;max-width:720px}
+
+    /* cta */
+    .sr-cta{background:var(--sr-dark);color:#fff;text-align:center;padding:clamp(80px,11vw,140px) 24px}
+    .sr-cta h2{color:#fff;font-size:clamp(2.4rem,5vw,4rem)}
+    .sr-cta .sr-actions{justify-content:center}
+
+    /* responsive */
+    @media (max-width:1024px){
+      .sr-glance dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .sr-glance dl>div{border-right:0;padding-left:0;border-bottom:1px solid var(--sr-line)}
+      .sr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sr-places,.sr-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+    }
+    @media (max-width:860px){
+      .sr-hero,.sr-prepare,.sr-included{grid-template-columns:1fr}
+      .sr-hero-img{order:-1;max-height:72vh}
+      .sr-hero{padding-top:calc(var(--lx-bar,62px) + 16px)}
+      .sr-prepare-img{position:static;aspect-ratio:4/5}
+      .sr-included-img{order:-1}
+    }
+    @media (max-width:760px){
+      .sr-glance dl{grid-template-columns:1fr 1fr}
+      .sr-glance dl>div:last-child{grid-column:1/-1}
+      .sr-show{aspect-ratio:4/5;max-height:78vh}
+      .sr-gallery{padding-left:0;padding-right:0}
+      .sr-nav{width:40px;height:40px}
+      .sr-slide figcaption{font-size:1rem;padding:40px 16px 14px}
+      .sr-dots{display:none}
+      .sr-count{margin-left:auto}
+      .sr-beats,.sr-cards,.sr-outfit-grid,.sr-places,.sr-steps{grid-template-columns:1fr}
+      .sr-actions .sr-btn{flex:1 1 100%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .sr-slide,.sr-slide.is-active{transition:none}
+      .sr-btn,.sr-nav,.sr-dot::after,.sr-faq-item summary::after{transition:none}
+    }
   </style>
 <link rel="stylesheet" href="assets/luxe-theme.css?v=20261107e" data-ed>
 </head>
@@ -176,105 +331,229 @@
 
 <nav class="menu ed" aria-hidden="true"><button class="menu-close" aria-label="Close menu">×</button><a href="index.html#story-paths">Photography</a><a href="pricing.html">Sessions &amp; Pricing</a><a href="index.html#experience">Our Family</a><a href="atlas.html">Guides</a><a href="index.html#reviews">Reviews</a><a href="faq.html">FAQ &amp; Contact</a><div class="menu-foot"><a href="tides.html">Tides &amp; Sunset Times</a><a href="what-to-wear-maui-photos.html">What to Wear</a><a href="the-apo-difference.html">The APO Difference</a><a href="our-florist">Our Florist</a><a href="https://waileaphoto.pic-time.com/client" target="_blank" rel="noopener">Client Hall of Fame</a><a href="corporate-events.html">Corporate Events</a><a href="tel:+18082985188">808.298.5188</a></div></nav>
 
-<main>
-  <!-- HERO SECTION -->
-  <section class="page-hero-responsive">
-    <picture>
-      <source media="(min-width: 768px)" srcset="assets/senior/senior-hero-16x9.jpg" width="1600" height="900">
-      <img src="assets/senior/senior-hero-4x5.webp" width="1080" height="1350" alt="A high school senior wearing a flower crown and a pale strapless dress on a Maui beach at sunset" loading="eager" fetchpriority="high">
-    </picture>
-    <div class="hero-content-wrapper reveal visible">
-      <div class="eyebrow" style="color: #e0d0b8;">THE MAUI ATLAS</div>
+<main class="sr">
+
+  <!-- HERO -->
+  <section class="sr-hero">
+    <div class="sr-hero-copy">
+      <p class="sr-kicker">The Maui Atlas &middot; Senior portraits</p>
       <h1>What a Maui senior portrait session is like</h1>
-      <p class="hero-subtitle">Any of our sessions can be a senior session. Here is how the hour actually feels.</p>
-      <p class="hero-byline">BY LAURENCE BALTER · FOUNDER &amp; LEAD PHOTOGRAPHER, WAILEA PHOTO</p>
+      <p class="sr-lede">Any of our sessions can be a senior session. Choose the light you love, tell us it&rsquo;s for senior portraits, and we&rsquo;ll shape the session around the graduate.</p>
+      <div class="sr-actions">
+        <a class="sr-btn" href="pricing.html#sessions">See sessions &amp; open dates</a>
+        <button class="sr-btn sr-btn-ghost" type="button" data-ed-concierge>Ask the Concierge</button>
+      </div>
+      <p class="sr-byline">By Laurence Balter &middot; Founder &amp; lead photographer, Wailea Photo</p>
     </div>
+    <figure class="sr-hero-img">
+      <img src="assets/senior/senior-hero-4x5.webp" width="1080" height="1350" alt="A high school senior wearing a flower crown and a pale strapless dress on a Maui beach at sunset" fetchpriority="high" decoding="async">
+    </figure>
   </section>
 
-  <!-- INTRO -->
-  <section class="sr-intro reveal visible">
-    <div class="chapter">THE SHORT ANSWER</div>
-    <h2>Any of our sessions can be a senior session.</h2>
-    <p>We don’t sell a separate senior package. Pick the session whose light and setting suit the person graduating, mention when you book that it’s for senior portraits, and we shape the hour around them: their pace, their outfits, the things they care about. Everything else (the beach, the timing, the gallery) works exactly as it does for any of our sessions.</p>
-    <ul class="sr-sessions">
-      <li><a href="pricing.html#sunrise-max">Sunrise with Max</a>: quiet, cool and unhurried, at Wailea Beach next to the Four Seasons. Good for a senior who’d rather not have an audience.</li>
-      <li><a href="pricing.html#first-half-sunset">First Half of Sunset</a>: bright, true-to-life color at the start of golden hour.</li>
-      <li><a href="pricing.html#last-half-sunset">Last Half of Sunset</a>: the deep gold tones, changing skies and silhouettes most people picture when they think of Maui senior photos.</li>
-      <li><a href="pricing.html#turquoise-water">Turquoise + Water Experience</a>: clear turquoise water and a reef backdrop on a weekday morning.</li>
-      <li><a href="pricing.html#family-legacy">The Large Family Legacy</a>: when grandparents, cousins and everyone else want to be in the photos too, with time set aside for the graduate.</li>
-    </ul>
+  <!-- AT A GLANCE -->
+  <section class="sr-glance" aria-labelledby="glance-h">
+    <h2 id="glance-h" class="sr-visually-hidden">Maui senior portraits at a glance</h2>
+    <dl>
+      <div><dt>Where</dt><dd>Wailea, Makena &amp; South Maui beaches</dd></div>
+      <div><dt>Sessions</dt><dd>From $299 &middot; 20 minutes to 1 hour</dd></div>
+      <div><dt>Gallery</dt><dd>25&ndash;100+ hand-edited images</dd></div>
+      <div><dt>Delivery</dt><dd>Within 24&ndash;72 hours</dd></div>
+      <div><dt>Photographers</dt><dd>The Balter family, since 2000</dd></div>
+    </dl>
   </section>
 
   <!-- SLIDESHOW -->
-  <section class="sr-show-wrap"><div class="imp-slideshow" role="region" aria-roledescription="carousel" aria-label="Senior portraits by Wailea Photo"><img class="is-active" src="assets/senior/senior-12.webp" alt="A senior in a white dress and purple orchid lei, the sun setting over the water behind her"><img src="assets/senior/senior-10.webp" alt="A senior boy tossing a baseball into his glove on a coastal lawn in Wailea" loading="lazy"><img src="assets/senior/senior-01.webp" alt="A senior in a flowing sage dress laughing as the wind catches her hair at the shoreline" loading="lazy"><img src="assets/senior/senior-17.webp" alt="A senior in a flower crown and strapless dress on the sand at sunset" loading="lazy"><img src="assets/senior/senior-15.webp" alt="A senior in an aloha shirt and jeans sitting on driftwood beside turquoise water" loading="lazy"><img src="assets/senior/senior-03.webp" alt="A senior with arms raised like a dancer beside a resort fountain at dusk" loading="lazy"><img src="assets/senior/senior-18.webp" alt="A senior in a coral dress glancing back from the water's edge at sunset" loading="lazy"><img src="assets/senior/senior-06.webp" alt="A senior in a pink top and white lace skirt walking along a palm-lined Wailea beach" loading="lazy"><img src="assets/senior/senior-16.webp" alt="A senior in an open blue shirt and cross necklace in golden sunset light" loading="lazy"><img src="assets/senior/senior-02.webp" alt="A senior in black satin and a white lei standing in the surf at sunset" loading="lazy"><img src="assets/senior/senior-19.webp" alt="A graduate in cap, gown and stole, arms crossed, on a South Maui beach" loading="lazy"><img src="assets/senior/senior-09.webp" alt="A senior in a pale blue dress seated on the grass under a leaning palm" loading="lazy"><img src="assets/senior/senior-14.webp" alt="A senior in a white dress sitting on driftwood under ironwood trees" loading="lazy"><img src="assets/senior/senior-11.webp" alt="A senior in a navy ruffled dress standing in the surf as the sun goes down" loading="lazy"><img src="assets/senior/senior-05.webp" alt="A senior in a green floral dress resting a hand on a driftwood post above the ocean at dusk" loading="lazy"><img src="assets/senior/senior-04.webp" alt="A senior jumping mid-air in a sunflower top in front of a fountain at blue hour" loading="lazy"><img src="assets/senior/senior-08.webp" alt="A senior in a strapless top and navy skirt laughing beside clear turquoise water" loading="lazy"><img src="assets/senior/senior-07.webp" alt="A senior in a white sundress standing among lava rocks at sunset" loading="lazy"><img src="assets/senior/senior-13.webp" alt="A senior in a white dress sitting in the sand at a Makena beach" loading="lazy"><img src="assets/senior/senior-20.webp" alt="A black-and-white portrait of a senior looking back over her shoulder against bright water" loading="lazy"><button class="imp-nav imp-prev" type="button" aria-label="Previous photo">&#8249;</button><button class="imp-nav imp-next" type="button" aria-label="Next photo">&#8250;</button><div class="imp-dots"><button class="imp-dot is-active" type="button" aria-label="Go to photo 1"></button><button class="imp-dot" type="button" aria-label="Go to photo 2"></button><button class="imp-dot" type="button" aria-label="Go to photo 3"></button><button class="imp-dot" type="button" aria-label="Go to photo 4"></button><button class="imp-dot" type="button" aria-label="Go to photo 5"></button><button class="imp-dot" type="button" aria-label="Go to photo 6"></button><button class="imp-dot" type="button" aria-label="Go to photo 7"></button><button class="imp-dot" type="button" aria-label="Go to photo 8"></button><button class="imp-dot" type="button" aria-label="Go to photo 9"></button><button class="imp-dot" type="button" aria-label="Go to photo 10"></button><button class="imp-dot" type="button" aria-label="Go to photo 11"></button><button class="imp-dot" type="button" aria-label="Go to photo 12"></button><button class="imp-dot" type="button" aria-label="Go to photo 13"></button><button class="imp-dot" type="button" aria-label="Go to photo 14"></button><button class="imp-dot" type="button" aria-label="Go to photo 15"></button><button class="imp-dot" type="button" aria-label="Go to photo 16"></button><button class="imp-dot" type="button" aria-label="Go to photo 17"></button><button class="imp-dot" type="button" aria-label="Go to photo 18"></button><button class="imp-dot" type="button" aria-label="Go to photo 19"></button><button class="imp-dot" type="button" aria-label="Go to photo 20"></button></div></div><p class="sr-caption">Senior portraits from our sunrise, sunset and turquoise-water sessions.</p></section>
-
-  <!-- CONTENT SECTION 1 (IMAGE LEFT / TEXT RIGHT) -->
-  <section class="content-split">
-    <div class="content-split-image reveal visible">
-      <img src="assets/senior/senior-19.webp" width="1600" height="1065" alt="A graduate in cap, gown and stole, arms crossed, on a South Maui beach" loading="lazy">
+  <section class="sr-gallery" aria-labelledby="gallery-h">
+    <div class="sr-head">
+      <p class="sr-kicker">Portfolio</p>
+      <h2 id="gallery-h">Senior portraits, photographed in Maui light</h2>
     </div>
-    <div class="content-split-copy reveal visible">
-      <div class="chapter">BEFORE THE SESSION</div>
-      <h2>Bring what makes it theirs.</h2>
-      <p>Bring two or three outfits if you want range: something that moves in the trade winds, something simpler, and the cap and gown if graduation is part of the story. A lei or a haku flower crown photographs beautifully against the water. So does whatever they love: a glove and ball, an instrument, a surfboard, a team jersey.</p>
-      <p>There are no changing rooms on the beach, so plan outfit changes that are quick. Our <a href="what-to-wear-maui-photos.html">guide to what to wear</a> covers colors, fabrics and wind, and <a href="best-time-of-day-family-beach-photos-wailea.html">best time of day</a> explains why we photograph only around sunrise and sunset. Book early in your trip if you can: if it rains, we’ll try to reschedule, and that needs days to spare.</p>
+    <div class="sr-show" role="region" aria-roledescription="carousel" aria-label="Senior portrait slideshow" tabindex="0">
+      <div class="sr-track" aria-live="off"><figure class="sr-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 20"><img src="assets/senior/senior-12-sm.webp" srcset="assets/senior/senior-12-sm.webp 800w, assets/senior/senior-12.webp 1350w" sizes="(max-width: 760px) 100vw, 1200px" width="1350" height="897" alt="A high school senior in a white sundress and purple orchid lei, smiling with the sun setting over the ocean behind her" loading="lazy" decoding="async"><figcaption>Orchid lei, last light</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="2 of 20" aria-hidden="true"><img src="assets/senior/senior-17-sm.webp" srcset="assets/senior/senior-17-sm.webp 800w, assets/senior/senior-17.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="1065" alt="A senior in a haku flower crown and pale strapless dress standing on the sand as waves break in the sunset" loading="lazy" decoding="async"><figcaption>A haku flower crown at sunset</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="3 of 20" aria-hidden="true"><img data-src="assets/senior/senior-10-sm.webp" data-srcset="assets/senior/senior-10-sm.webp 800w, assets/senior/senior-10.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="1063" alt="A senior boy in a T-shirt tossing a baseball into his glove on a grassy point above the ocean" decoding="async"><figcaption>Bring the thing you love</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="4 of 20" aria-hidden="true"><img data-src="assets/senior/senior-01-sm.webp" data-srcset="assets/senior/senior-01-sm.webp 600w, assets/senior/senior-01.webp 1200w" sizes="(max-width: 760px) 100vw, 1200px" width="1200" height="1600" alt="A senior in a flowing sage dress laughing as the wind lifts her hair and hem at the water&#x27;s edge" decoding="async"><figcaption>A dress that moves in the trade winds</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="5 of 20" aria-hidden="true"><img data-src="assets/senior/senior-15-sm.webp" data-srcset="assets/senior/senior-15-sm.webp 800w, assets/senior/senior-15.webp 1350w" sizes="(max-width: 760px) 100vw, 1200px" width="1350" height="898" alt="A senior in an aloha shirt and wide-leg jeans sitting on driftwood beside clear turquoise water" decoding="async"><figcaption>Turquoise water, relaxed and real</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="6 of 20" aria-hidden="true"><img data-src="assets/senior/senior-03-sm.webp" data-srcset="assets/senior/senior-03-sm.webp 572w, assets/senior/senior-03.webp 1143w" sizes="(max-width: 760px) 100vw, 1200px" width="1143" height="1600" alt="A senior with arms raised like a dancer, standing on a fountain ledge with palm trees behind her at dusk" decoding="async"><figcaption>Dancer&#x27;s lines at dusk</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="7 of 20" aria-hidden="true"><img data-src="assets/senior/senior-18-sm.webp" data-srcset="assets/senior/senior-18-sm.webp 800w, assets/senior/senior-18.webp 1536w" sizes="(max-width: 760px) 100vw, 1200px" width="1536" height="1022" alt="A senior in a coral floral gown looking back over her shoulder at the water&#x27;s edge beside lava rocks at sunset" decoding="async"><figcaption>A glance back from the water</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="8 of 20" aria-hidden="true"><img data-src="assets/senior/senior-06-sm.webp" data-srcset="assets/senior/senior-06-sm.webp 640w, assets/senior/senior-06.webp 1280w" sizes="(max-width: 760px) 100vw, 1200px" width="1280" height="1600" alt="A senior in a pink top and white lace skirt walking barefoot along a palm-lined beach in soft morning light" decoding="async"><figcaption>Morning light, barefoot on the sand</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="9 of 20" aria-hidden="true"><img data-src="assets/senior/senior-16-sm.webp" data-srcset="assets/senior/senior-16-sm.webp 800w, assets/senior/senior-16.webp 1350w" sizes="(max-width: 760px) 100vw, 1200px" width="1350" height="897" alt="A senior in an open blue floral shirt and cross necklace, lit warmly by the setting sun over the ocean" decoding="async"><figcaption>Golden hour portrait</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="10 of 20" aria-hidden="true"><img data-src="assets/senior/senior-02-sm.webp" data-srcset="assets/senior/senior-02-sm.webp 640w, assets/senior/senior-02.webp 1280w" sizes="(max-width: 760px) 100vw, 1200px" width="1280" height="1600" alt="A senior in black satin and a white lei standing in the surf under a dramatic sunset sky" decoding="async"><figcaption>Into the surf</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="11 of 20" aria-hidden="true"><img data-src="assets/senior/senior-09-sm.webp" data-srcset="assets/senior/senior-09-sm.webp 800w, assets/senior/senior-09.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="1143" alt="A senior in a pale blue dress seated on the grass beneath a leaning palm, the ocean glowing behind her" decoding="async"><figcaption>A quiet seated portrait</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="12 of 20" aria-hidden="true"><img data-src="assets/senior/senior-19-sm.webp" data-srcset="assets/senior/senior-19-sm.webp 800w, assets/senior/senior-19.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="1065" alt="A graduate in a navy cap and gown with an orange stole, arms crossed, on a sandy beach beside lava rocks" decoding="async"><figcaption>Cap, gown and stole</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="13 of 20" aria-hidden="true"><img data-src="assets/senior/senior-14-sm.webp" data-srcset="assets/senior/senior-14-sm.webp 800w, assets/senior/senior-14.webp 1350w" sizes="(max-width: 760px) 100vw, 1200px" width="1350" height="964" alt="A senior in a short white dress sitting on a sun-bleached log under ironwood trees" decoding="async"><figcaption>Shade under the ironwoods</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="14 of 20" aria-hidden="true"><img data-src="assets/senior/senior-11-sm.webp" data-srcset="assets/senior/senior-11-sm.webp 640w, assets/senior/senior-11.webp 1080w" sizes="(max-width: 760px) 100vw, 1200px" width="1080" height="1350" alt="A senior in a navy ruffled dress standing ankle-deep in the surf as the sun sets behind her" decoding="async"><figcaption>The wind does the styling</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="15 of 20" aria-hidden="true"><img data-src="assets/senior/senior-05-sm.webp" data-srcset="assets/senior/senior-05-sm.webp 572w, assets/senior/senior-05.webp 1143w" sizes="(max-width: 760px) 100vw, 1200px" width="1143" height="1600" alt="A senior in a green floral slip dress resting her hand on a driftwood post above the ocean at dusk" decoding="async"><figcaption>Driftwood and dusk</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="16 of 20" aria-hidden="true"><img data-src="assets/senior/senior-04-sm.webp" data-srcset="assets/senior/senior-04-sm.webp 572w, assets/senior/senior-04.webp 1143w" sizes="(max-width: 760px) 100vw, 1200px" width="1143" height="1600" alt="A senior jumping mid-air in a sunflower print top, a fountain and palm trees behind her at blue hour" decoding="async"><figcaption>Movement, mid-air</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="17 of 20" aria-hidden="true"><img data-src="assets/senior/senior-08-sm.webp" data-srcset="assets/senior/senior-08-sm.webp 640w, assets/senior/senior-08.webp 1080w" sizes="(max-width: 760px) 100vw, 1200px" width="1080" height="1350" alt="A senior in a white strapless top and navy maxi skirt laughing beside bright turquoise water" decoding="async"><figcaption>Bright midmorning blue</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="18 of 20" aria-hidden="true"><img data-src="assets/senior/senior-07-sm.webp" data-srcset="assets/senior/senior-07-sm.webp 640w, assets/senior/senior-07.webp 1280w" sizes="(max-width: 760px) 100vw, 1200px" width="1280" height="1600" alt="A senior in a white tiered sundress standing among black lava rocks with the evening sky behind her" decoding="async"><figcaption>Lava rock and evening light</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="19 of 20" aria-hidden="true"><img data-src="assets/senior/senior-13-sm.webp" data-srcset="assets/senior/senior-13-sm.webp 800w, assets/senior/senior-13.webp 1350w" sizes="(max-width: 760px) 100vw, 1200px" width="1350" height="897" alt="A senior in a long white dress sitting in the sand, looking out to sea with palms and greenery behind her" decoding="async"><figcaption>Unposed, unhurried</figcaption></figure><figure class="sr-slide" role="group" aria-roledescription="slide" aria-label="20 of 20" aria-hidden="true"><img data-src="assets/senior/senior-20-sm.webp" data-srcset="assets/senior/senior-20-sm.webp 800w, assets/senior/senior-20.webp 1500w" sizes="(max-width: 760px) 100vw, 1200px" width="1500" height="1000" alt="A black-and-white portrait of a senior looking back over her shoulder against sparkling water" decoding="async"><figcaption>Black &amp; white</figcaption></figure></div>
+      <button class="sr-nav sr-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="sr-nav sr-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-  </section>
-
-  <!-- CONTENT SECTION 2 (TEXT LEFT / IMAGE RIGHT - REVERSE) -->
-  <section class="content-split reverse">
-    <div class="content-split-image reveal visible">
-      <img src="assets/senior/senior-10.webp" width="1600" height="1063" alt="A senior boy tossing a baseball into his glove on a coastal lawn in Wailea" loading="lazy">
-    </div>
-    <div class="content-split-copy reveal visible">
-      <div class="chapter">DURING THE SESSION</div>
-      <h2>It feels more like a walk than a photo shoot.</h2>
-      <p>Most seniors arrive a little self-conscious. So we start easy: walking the shoreline, talking, letting them get used to the camera before we ask for anything. Then we build in more posed portraits, movement (a spin, a jump, a dress catching the wind) and, if they’re happy to get their feet wet, a few frames in the surf. At sunset we often add a small light, so their face stays bright against a glowing sky.</p>
-      <p>We guide every pose, so no one needs to know how to model. Parents are welcome to watch, and many families join for a few frames together at the end. Guys get just as much out of it as anyone. An aloha shirt over a tee, and the thing they actually care about, makes for a portrait that looks like them.</p>
+    <div class="sr-bar">
+      <button class="sr-play" type="button" aria-label="Pause slideshow"><span class="sr-ico-pause" aria-hidden="true"></span><span class="sr-ico-play" aria-hidden="true"></span></button>
+      <p class="sr-count" aria-hidden="true"><span class="sr-n">01</span> / 20</p>
+      <div class="sr-dots"><button class="sr-dot is-active" type="button" aria-label="Show photo 1" aria-current="true"></button><button class="sr-dot" type="button" aria-label="Show photo 2"></button><button class="sr-dot" type="button" aria-label="Show photo 3"></button><button class="sr-dot" type="button" aria-label="Show photo 4"></button><button class="sr-dot" type="button" aria-label="Show photo 5"></button><button class="sr-dot" type="button" aria-label="Show photo 6"></button><button class="sr-dot" type="button" aria-label="Show photo 7"></button><button class="sr-dot" type="button" aria-label="Show photo 8"></button><button class="sr-dot" type="button" aria-label="Show photo 9"></button><button class="sr-dot" type="button" aria-label="Show photo 10"></button><button class="sr-dot" type="button" aria-label="Show photo 11"></button><button class="sr-dot" type="button" aria-label="Show photo 12"></button><button class="sr-dot" type="button" aria-label="Show photo 13"></button><button class="sr-dot" type="button" aria-label="Show photo 14"></button><button class="sr-dot" type="button" aria-label="Show photo 15"></button><button class="sr-dot" type="button" aria-label="Show photo 16"></button><button class="sr-dot" type="button" aria-label="Show photo 17"></button><button class="sr-dot" type="button" aria-label="Show photo 18"></button><button class="sr-dot" type="button" aria-label="Show photo 19"></button><button class="sr-dot" type="button" aria-label="Show photo 20"></button></div>
     </div>
   </section>
 
-  <!-- AFTER -->
-  <section class="sr-intro reveal visible">
-    <div class="chapter">AFTER THE SESSION</div>
-    <h2>Photographs that still look like them in twenty years.</h2>
-    <p>Your hand-edited gallery arrives within 24 to 72 hours, in high resolution with full print rights, ready for graduation announcements, the yearbook and the wall at home. We edit for color and light only. We don’t smooth skin or reshape anyone, because a senior portrait should show who they really were that year. Every session is photographed by our own family: Laurence, Jude, Max or Solomon Balter.</p>
-    <p>For more senior portrait examples, see <a href="maui-senior-portrait-photographer.html">our senior portraits page</a>. To find your beach on the day, use the parking guides for <a href="parking-morning-session-wailea-beach.html">Wailea Beach</a>, <a href="parking-wedding-maluaka-beach.html">Maluaka Beach</a> and <a href="parking-turquoise-water-session-kanaha-beach.html">Kanahā Beach</a>.</p>
-  </section>
-
-  <!-- FAQ SECTION -->
-  <section class="faq-list">
-    <div class="section-head reveal visible">
-      <div class="chapter">QUICK ANSWERS</div>
-      <h2>What to know before your session.</h2>
+  <!-- WHAT IT FEELS LIKE -->
+  <section class="sr-section sr-feel" aria-labelledby="feel-h">
+    <div class="sr-head">
+      <p class="sr-kicker">During the session</p>
+      <h2 id="feel-h">It feels more like a walk than a photo shoot.</h2>
+      <p>Most seniors arrive a little self-conscious. We guide every pose, so no one needs to know how to model. Parents are welcome to watch, and many families join for a few frames together at the end.</p>
     </div>
-    <details class="faq-item" open>
-      <summary>Do we need to book a special senior session?</summary>
-      <p>No. Any of our sessions can be a senior session. Choose the one whose time of day and setting you like best, and mention it’s for senior portraits when you book.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Which session is best for senior portraits?</summary>
-      <p>Last Half of Sunset is the most requested, for the gold light and dramatic skies. Sunrise with Max is quieter and cooler, which helps a senior who’s nervous in front of the camera or wants to get ready without rushing. Turquoise + Water is for vivid blue-water portraits.</p>
-    </details>
-    <details class="faq-item">
-      <summary>When do most families book senior photos in Maui?</summary>
-      <p>Most book during a Maui vacation in the year before graduation. Book early in your stay, so there’s room to reschedule if the weather turns.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can family and friends be in some of the photos?</summary>
-      <p>Yes. Parents, siblings and friends are welcome, and a few group frames at the end are common. For a big extended family, look at The Large Family Legacy session.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Will you retouch skin or body shape?</summary>
-      <p>No. We edit color and brightness so the light looks the way it felt. We don’t smooth skin or reshape bodies.</p>
-    </details>
+    <ol class="sr-beats">
+      <li><span class="sr-num">01</span><h3>Ease in</h3><p>We start by walking the shoreline and talking, so the graduate gets used to the camera before we ask for anything.</p></li>
+      <li><span class="sr-num">02</span><h3>Portraits &amp; movement</h3><p>Then come the more posed portraits, and movement too: a spin, a jump, a dress catching the wind.</p></li>
+      <li><span class="sr-num">03</span><h3>Water &amp; last light</h3><p>If they&rsquo;re happy to get their feet wet, we take a few frames in the surf. At sunset we often add a small light, so faces stay bright against a glowing sky.</p></li>
+    </ol>
   </section>
 
-  <!-- CALL TO ACTION SECTION -->
-  <section id="reserve" class="reserve short">
-    <div class="chapter">READY FOR YOUR SESSION?</div>
-    <h2>Let's make something beautiful.</h2>
-    <a class="button" href="pricing.html#sessions">View Sessions &amp; Pricing</a>
+  <!-- SESSIONS -->
+  <section class="sr-section sr-sessions" id="sessions" aria-labelledby="sessions-h">
+    <div class="sr-head">
+      <p class="sr-kicker">Session options</p>
+      <h2 id="sessions-h">Any of our sessions can be a senior session.</h2>
+      <p>Pick the light and setting that suit the person graduating. Prices are for up to five people, and your exact price appears when you choose a date and time on our <a href="pricing.html#sessions">Sessions &amp; Pricing</a> page.</p>
+    </div>
+    <div class="sr-cards">
+      <a class="sr-card" href="pricing.html#last-half-sunset">
+        <p class="sr-card-k">Most requested for seniors</p>
+        <h3>Last Half of Sunset</h3>
+        <p class="sr-price">From $550</p>
+        <p class="sr-meta">Half hour &middot; 50+ images</p>
+        <p>Deep gold tones, ever-changing skies and classic dusk silhouettes. These are the senior photos most people picture when they think of Maui.</p>
+      </a>
+      <a class="sr-card" href="pricing.html#first-half-sunset">
+        <p class="sr-card-k">Light &amp; bright</p>
+        <h3>First Half of Sunset</h3>
+        <p class="sr-price">From $450</p>
+        <p class="sr-meta">Half hour &middot; 50+ images</p>
+        <p>Natural light and the true-to-life colors of Maui at the start of golden hour. Available only in Wailea.</p>
+      </a>
+      <a class="sr-card" href="pricing.html#sunrise-max">
+        <p class="sr-card-k">Quiet &amp; cool</p>
+        <h3>Sunrise with Max</h3>
+        <p class="sr-price">From $299</p>
+        <p class="sr-meta">20 minutes &middot; 25+ images</p>
+        <p>First light at Wailea Beach while the beach is still quiet, photographed by Max. Good for a senior who&rsquo;d rather not have an audience.</p>
+      </a>
+      <a class="sr-card" href="pricing.html#turquoise-water">
+        <p class="sr-card-k">Vivid blue water</p>
+        <h3>Turquoise + Water Experience</h3>
+        <p class="sr-price">From $399</p>
+        <p class="sr-meta">45 minutes &middot; 50+ images</p>
+        <p>A late-morning session with a crystal-clear turquoise coral-reef background at Kanahā Beach Park.</p>
+      </a>
+      <a class="sr-card" href="pricing.html#family-legacy">
+        <p class="sr-card-k">Whole family</p>
+        <h3>The Large Family Legacy</h3>
+        <p class="sr-price">From $1,200</p>
+        <p class="sr-meta">1 hour &middot; 100+ images</p>
+        <p>When grandparents and cousins want to be in the photos too. $1,200 covers up to 10 people, then $50 per person.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PREPARE -->
+  <section class="sr-section sr-prepare" aria-labelledby="prep-h">
+    <div class="sr-prepare-img">
+      <img src="assets/senior/senior-01-sm.webp" srcset="assets/senior/senior-01-sm.webp 600w, assets/senior/senior-01.webp 1200w" sizes="(max-width: 860px) 100vw, 40vw" width="1200" height="1600" alt="A senior in a flowing sage dress laughing as the wind lifts her hair at the water's edge" loading="lazy" decoding="async">
+    </div>
+    <div class="sr-prepare-copy">
+      <p class="sr-kicker">Before the session</p>
+      <h2 id="prep-h">How to prepare</h2>
+      <ul class="sr-list">
+        <li><strong>Book early in your trip.</strong> If it rains, we&rsquo;ll try to reschedule, and that needs days to spare.</li>
+        <li><strong>Plan quick outfit changes.</strong> There are no changing rooms on the beach.</li>
+        <li><strong>Expect wind.</strong> Fabrics that move in the trade winds photograph beautifully. Our <a href="what-to-wear-maui-photos.html">what-to-wear guide</a> covers colors, fabrics and footwear.</li>
+        <li><strong>Choose your light.</strong> We photograph only around sunrise, sunset and, for Turquoise + Water, late morning. Our <a href="best-time-of-day-family-beach-photos-wailea.html">best time of day</a> guide explains why.</li>
+      </ul>
+
+      <h3 class="sr-sub">What to bring</h3>
+      <ul class="sr-list sr-list-tight">
+        <li>Two or three outfits, if you want range</li>
+        <li>Cap, gown and stole, if graduation is part of the story</li>
+        <li>A lei or haku flower crown</li>
+        <li>Something they love: a glove and ball, an instrument, a surfboard, a team jersey</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OUTFITS -->
+  <section class="sr-section sr-outfits" aria-labelledby="outfits-h">
+    <div class="sr-head">
+      <p class="sr-kicker">Outfit options</p>
+      <h2 id="outfits-h">Three looks that work on the beach</h2>
+    </div>
+    <div class="sr-outfit-grid">
+      <figure>
+        <img src="assets/senior/senior-11-sm.webp" srcset="assets/senior/senior-11-sm.webp 640w, assets/senior/senior-11.webp 1080w" sizes="(max-width: 760px) 100vw, 33vw" width="1080" height="1350" alt="A senior in a navy ruffled maxi dress standing in the surf at sunset" loading="lazy" decoding="async">
+        <figcaption><h3>Flowing &amp; formal</h3><p>A maxi dress or gown in a solid color or soft print. It moves with the wind and looks right at sunset.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/senior/senior-15-sm.webp" srcset="assets/senior/senior-15-sm.webp 800w, assets/senior/senior-15.webp 1350w" sizes="(max-width: 760px) 100vw, 33vw" width="1350" height="898" alt="A senior in an aloha shirt and jeans sitting on driftwood beside turquoise water" loading="lazy" decoding="async">
+        <figcaption><h3>Relaxed &amp; personal</h3><p>An aloha shirt over a tee, jeans or shorts, plus the thing they actually care about. It makes for a portrait that looks like them.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/senior/senior-19-sm.webp" srcset="assets/senior/senior-19-sm.webp 800w, assets/senior/senior-19.webp 1600w" sizes="(max-width: 760px) 100vw, 33vw" width="1600" height="1065" alt="A graduate in a navy cap and gown with an orange stole on a sandy beach" loading="lazy" decoding="async">
+        <figcaption><h3>Cap &amp; gown</h3><p>Bring the cap, gown and stole, the class lei, or a flower-trimmed mortarboard for the graduation frames.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="sr-section sr-where" aria-labelledby="where-h">
+    <div class="sr-head">
+      <p class="sr-kicker">Locations</p>
+      <h2 id="where-h">Where senior sessions take place</h2>
+      <p>We photograph across Wailea, Makena and South Maui, plus Kanahā near Kahului for Turquoise + Water. Your booking details tell you exactly where to meet. Another beach can sometimes be arranged for a travel fee.</p>
+    </div>
+    <ul class="sr-places">
+      <li><h3>Wailea Beach</h3><p>Sunrise with Max, next to the Four Seasons.</p><a href="parking-morning-session-wailea-beach.html">Parking &amp; meeting point</a></li>
+      <li><h3>Mokapu Beach, Wailea</h3><p>Sunset sessions, a short walk past the Andaz.</p><a href="parking-sunset-session-mokapu-beach.html">Parking &amp; meeting point</a></li>
+      <li><h3>Maluaka Beach, Makena</h3><p>Sunset portrait sessions in Makena.</p><a href="parking-wedding-maluaka-beach.html">Parking &amp; meeting point</a></li>
+      <li><h3>Kanahā Beach Park</h3><p>Turquoise + Water, near Kahului.</p><a href="parking-turquoise-water-session-kanaha-beach.html">Parking &amp; meeting point</a></li>
+    </ul>
+  </section>
+
+  <!-- INCLUDED + AFTER -->
+  <section class="sr-section sr-included" aria-labelledby="incl-h">
+    <div class="sr-included-copy">
+      <p class="sr-kicker">After the session</p>
+      <h2 id="incl-h">Photographs that still look like them in twenty years.</h2>
+      <p>We edit color and light only. We don&rsquo;t smooth skin or reshape anyone, because a senior portrait should show who they really were that year.</p>
+      <ul class="sr-checks">
+        <li>Professionally hand-edited, high-resolution digital images</li>
+        <li>Full print rights, for announcements, the yearbook and the wall at home</li>
+        <li>Gallery delivered within 24&ndash;72 hours</li>
+        <li>Hawaii State photography permit, travel within Wailea and all editing</li>
+        <li>Photographed by our family: Laurence, Jude, Max or Solomon Balter</li>
+      </ul>
+    </div>
+    <div class="sr-included-img">
+      <img src="assets/senior/senior-12-sm.webp" srcset="assets/senior/senior-12-sm.webp 800w, assets/senior/senior-12.webp 1350w" sizes="(max-width: 860px) 100vw, 45vw" width="1350" height="897" alt="A senior in a white sundress and purple orchid lei smiling at sunset" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- HOW TO BOOK -->
+  <section class="sr-section sr-book" aria-labelledby="book-h">
+    <div class="sr-head">
+      <p class="sr-kicker">How to book</p>
+      <h2 id="book-h">Four steps, all online</h2>
+    </div>
+    <ol class="sr-steps">
+      <li><span class="sr-num">1</span><h3>Choose a session</h3><p>Compare sessions on <a href="pricing.html#sessions">Sessions &amp; Pricing</a>.</p></li>
+      <li><span class="sr-num">2</span><h3>Pick a date &amp; time</h3><p>Availability is shown live in each session&rsquo;s calendar, with your exact price.</p></li>
+      <li><span class="sr-num">3</span><h3>Hold it with a deposit</h3><p>The deposit is non-refundable because it pays for your State photography permit. Mention it&rsquo;s for senior portraits.</p></li>
+      <li><span class="sr-num">4</span><h3>Meet us on the beach</h3><p>Follow the parking guide for your beach. Your gallery arrives within 24&ndash;72 hours.</p></li>
+    </ol>
+    <p class="sr-help">Questions first? Call or text <a href="tel:+18082985188">808-298-5188</a>, or ask our Concierge.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sr-section sr-faq" aria-labelledby="faq-h">
+    <div class="sr-head">
+      <p class="sr-kicker">Quick answers</p>
+      <h2 id="faq-h">Maui senior portraits, answered</h2>
+    </div>
+    <details class="sr-faq-item" open><summary>How much does a Maui senior portrait session cost?</summary><p>Senior portraits use our regular sessions, so prices match our Sessions &amp; Pricing page: Sunrise with Max from $299, Turquoise + Water from $399, First Half of Sunset from $450, Last Half of Sunset from $550 and The Large Family Legacy from $1,200. Sessions are priced for up to five people; your exact price appears when you choose a date and time.</p></details><details class="sr-faq-item"><summary>Do I need to book a special senior session?</summary><p>No. Senior portraits are not a separate session. Any of our sessions can be a senior session. Choose the one you like and mention it&rsquo;s for senior photos when you book.</p></details><details class="sr-faq-item"><summary>Where are senior portraits photographed?</summary><p>On the beaches of Wailea, Makena and South Maui. Sunrise with Max is at Wailea Beach next to the Four Seasons, and Turquoise + Water is at Kanahā Beach Park. For sunset sessions, your booking details tell you which beach to meet at. Another beach can sometimes be arranged for a travel fee.</p></details><details class="sr-faq-item"><summary>How long is the session, and how many photos do we get?</summary><p>Sunrise with Max is 20 minutes with 25+ images. First Half and Last Half of Sunset are each a half hour with 50+ images. Turquoise + Water is 45 minutes with 50+ images, and The Large Family Legacy is one hour with 100+ images.</p></details><details class="sr-faq-item"><summary>When will we receive the photos?</summary><p>Your hand-edited, high-resolution gallery is delivered within 24 to 72 hours, with full print rights.</p></details><details class="sr-faq-item"><summary>Can parents, siblings or friends be in some photos?</summary><p>Yes. Family members are welcome to watch and to join for a few frames together. Sessions are priced for up to five people, and larger parties are welcome. For ten or more, see The Large Family Legacy.</p></details><details class="sr-faq-item"><summary>Do you retouch skin or change body shape?</summary><p>No. We edit color and brightness so the light looks the way it felt. We don&rsquo;t smooth skin or reshape anyone.</p></details><details class="sr-faq-item"><summary>What if it rains?</summary><p>We&rsquo;ll do everything we can to reschedule, which is why we suggest booking early in your trip. The deposit isn&rsquo;t refundable, because it pays for your Hawaii State photography permit.</p></details>
+    <p class="sr-help">More examples on <a href="maui-senior-portrait-photographer.html">our senior portraits page</a>.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="sr-cta">
+    <p class="sr-kicker">Graduation comes fast</p>
+    <h2>Let&rsquo;s photograph this year.</h2>
+    <div class="sr-actions">
+      <a class="sr-btn sr-btn-light" href="pricing.html#sessions">See sessions &amp; open dates</a>
+      <button class="sr-btn sr-btn-ghost-light" type="button" data-ed-concierge>Ask the Concierge</button>
+    </div>
   </section>
 <!-- guides:related --><section class="guides-more" aria-labelledby="gm-h"><div class="gm-head"><span class="gm-k">Guides</span><h2 id="gm-h">Keep reading</h2><a class="gm-all" href="atlas.html#guides">All guides</a></div><div class="ggrid"><a class="gcard" href="wailea-vs-kihei-vs-makena-photo-locations.html"><figure><img src="assets/guides/wailea-vs-kihei-vs-makena-photo-locations.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></figure><span class="gt">Plan your session</span><h3>Wailea vs. Kihei vs. Makena: choosing your location</h3><p>Water color, crowds, and scenery compared across South Maui&#x27;s three main photo-session locations.</p><span class="go">Read the guide</span></a><a class="gcard" href="tides.html"><figure><img src="assets/guides/tides.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></figure><span class="gt">Plan your session</span><h3>Tides &amp; sunset times</h3><p>Tide highs and lows, plus sunrise and sunset times, for any date during your Maui trip.</p><span class="go">Read the guide</span></a><a class="gcard" href="our-personal-maui-restaurant-reviews.html"><figure><img src="assets/guides/our-personal-maui-restaurant-reviews.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></figure><span class="gt">Plan your session</span><h3>Where to eat after your session</h3><p>Our personal, local guide to post-shoot dining—from fine oceanfront Italian to casual fish tacos, craft breweries, and video reviews.</p><span class="go">Read the guide</span></a></div></section><!-- /guides:related -->
 </main>
@@ -339,7 +618,85 @@
 </div>
 </footer>
 
-<script src="assets/site.js?v=20261107d"></script><script>(function(){var box=document.querySelector(".imp-slideshow");if(!box)return;var imgs=[].slice.call(box.querySelectorAll("img"));var dots=[].slice.call(box.querySelectorAll(".imp-dot"));if(imgs.length<2)return;var i=0,timer=null;var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function warm(n){var el=imgs[(n+imgs.length)%imgs.length];if(el)el.removeAttribute("loading");}function show(n){i=(n+imgs.length)%imgs.length;imgs.forEach(function(el,k){el.classList.toggle("is-active",k===i);});dots.forEach(function(d,k){d.classList.toggle("is-active",k===i);});warm(i+1);}function restart(){if(reduce)return;clearInterval(timer);timer=setInterval(function(){show(i+1);},5000);}function go(s){show(i+s);restart();}box.querySelector(".imp-prev").addEventListener("click",function(){go(-1);});box.querySelector(".imp-next").addEventListener("click",function(){go(1);});dots.forEach(function(d,k){d.addEventListener("click",function(){show(k);restart();});});box.addEventListener("mouseenter",function(){clearInterval(timer);});box.addEventListener("mouseleave",restart);box.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1);});warm(1);restart();})();</script>
+<script src="assets/site.js?v=20261107d"></script><script>
+(function(){
+  var root=document.querySelector(".sr-show"); if(!root) return;
+  var slides=[].slice.call(root.querySelectorAll(".sr-slide"));
+  var dots=[].slice.call(document.querySelectorAll(".sr-dot"));
+  var play=document.querySelector(".sr-play");
+  var num=document.querySelector(".sr-n");
+  var track=root.querySelector(".sr-track");
+  var n=slides.length, i=0, timer=null, DELAY=1500;
+  var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+  var userPaused=mq.matches;          // reduced motion: start paused, never auto-advance unless asked
+  var hover=false, focusIn=false, visible=false;
+
+  function hydrate(k){
+    var img=slides[(k+n)%n].querySelector("img");
+    if(img && img.dataset.src){
+      if(img.dataset.srcset){img.srcset=img.dataset.srcset; img.removeAttribute("data-srcset");}
+      img.src=img.dataset.src; img.removeAttribute("data-src");
+    }
+  }
+  function show(k){
+    i=(k+n)%n;
+    hydrate(i); hydrate(i+1); hydrate(i+2); hydrate(i-1);
+    slides.forEach(function(s,j){
+      var on=j===i; s.classList.toggle("is-active",on);
+      if(on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden","true");
+    });
+    dots.forEach(function(d,j){
+      d.classList.toggle("is-active",j===i);
+      if(j===i) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current");
+    });
+    if(num) num.textContent=(i<9?"0":"")+(i+1);
+  }
+  function running(){ return !userPaused && !hover && !focusIn && visible && !document.hidden; }
+  function sync(){
+    clearInterval(timer); timer=null;
+    if(running()) timer=setInterval(function(){ show(i+1); },DELAY);
+    track.setAttribute("aria-live", running() ? "off" : "polite");
+    play.classList.toggle("is-paused",userPaused);
+    play.setAttribute("aria-label",userPaused?"Play slideshow":"Pause slideshow");
+  }
+  function go(step){ show(i+step); sync(); }
+
+  root.querySelector(".sr-prev").addEventListener("click",function(){ go(-1); });
+  root.querySelector(".sr-next").addEventListener("click",function(){ go(1); });
+  dots.forEach(function(d,j){ d.addEventListener("click",function(){ show(j); sync(); }); });
+  play.addEventListener("click",function(){ userPaused=!userPaused; sync(); });
+  root.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){ e.preventDefault(); go(-1); }
+    else if(e.key==="ArrowRight"){ e.preventDefault(); go(1); }
+  });
+  root.addEventListener("mouseenter",function(){ hover=true; sync(); });
+  root.addEventListener("mouseleave",function(){ hover=false; sync(); });
+  root.addEventListener("focusin",function(){ focusIn=true; sync(); });
+  root.addEventListener("focusout",function(e){ if(!root.contains(e.relatedTarget)){ focusIn=false; sync(); } });
+  document.addEventListener("visibilitychange",sync);
+  if(mq.addEventListener) mq.addEventListener("change",function(e){ if(e.matches){ userPaused=true; sync(); } });
+
+  // swipe
+  var x0=null, y0=null;
+  root.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  root.addEventListener("touchend",function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+    x0=null;
+  },{passive:true});
+
+  // only run (and fetch ahead) while the slideshow is on screen
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible){ hydrate(1); hydrate(2); }
+      sync();
+    },{threshold:.35}).observe(root);
+  } else { visible=true; hydrate(1); hydrate(2); }
+  show(0); sync();
+})();
+</script>
 <button class="ed-snd" type="button" aria-label="Turn music on" aria-pressed="false" data-src="assets/ambient.mp3"><span class="bars"><i></i><i></i><i></i><i></i></span></button><script data-ed>window.WBW_CONFIG=window.WBW_CONFIG||{apiBase:"https://book.waileaphoto.com"};</script><script src="assets/concierge-widget.js" defer data-ed></script><script src="assets/editorial.js?v=20261107a" defer data-ed></script>
 </body>
 </html>
