@@ -11,7 +11,6 @@
         "what-to-wear-maui-photos.html",
         "what-to-expect-maui-senior-portrait-session.html",
         "wailea-vs-kihei-vs-makena-photo-locations.html",
-        "maui-off-airport-car-rental.html",
         "tides.html",
         "our-personal-maui-restaurant-reviews.html"
       ]
@@ -69,6 +68,7 @@
       "title": "Exploring Maui",
       "lead": "Our honest notes on the island beyond the beach session.",
       "pages": [
+        "maui-off-airport-car-rental.html",
         "haleakala.html",
         "haleakalahalfday.html",
         "roadtohana.html",
