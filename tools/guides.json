@@ -58,6 +58,7 @@
         "the-apo-difference.html",
         "leica-m9-vs-kodak-portra-160.html",
         "maui-impressionism-photography.html",
+        "dream-lens.html",
         "black-and-white-upgrade.html",
         "kodak-film-upgrade.html",
         "the-sixty-four-kodachrome-maui-photography.html"
@@ -140,6 +141,7 @@
     ]
   },
   "blurbs": {
+    "dream-lens.html": "Impressionist portraits painted with light through a reconstruction of the 1930s Boyer Saphir lens. A $99 fine-art upgrade to any session.",
     "what-to-expect-maui-senior-portrait-session.html": "Any of our sessions can be a senior session. What to bring, how the hour feels, and what arrives in your gallery afterwards.",
     "tides.html": "Tide highs and lows, plus sunrise and sunset times, for any date during your Maui trip.",
     "maui-wedding-cost.html": "What a Maui beach wedding costs in 2027: package prices compared, the marriage license, Hawaii tax, guest limits and what is included.",
@@ -150,6 +152,7 @@
     "the-apo-difference.html": "The APO Difference: the science of light",
     "leica-m9-vs-kodak-portra-160.html": "Leica M9 vs. Kodak Portra 160",
     "maui-impressionism-photography.html": "Impressionism Photography",
+    "dream-lens.html": "The Dream Lens Experience",
     "black-and-white-upgrade.html": "The Black & White Upgrade",
     "kodak-film-upgrade.html": "The Kodak Film Upgrade",
     "the-sixty-four-kodachrome-maui-photography.html": "The Sixty-Four: Kodachrome editions",
