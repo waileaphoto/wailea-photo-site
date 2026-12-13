@@ -42,11 +42,18 @@
     return new Date(`${dateStr}T12:00:00`).toLocaleDateString(LOCALE, opts || { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
+  // Upgrades a landing page can pre-tick with ?addon=slug (comma-separated), e.g. the
+  // Dream Lens page's "Add to your session" link. Only slugs in ADDON_DEFS take effect.
+  const PRESELECTED_ADDONS = (() => {
+    try { return (new URLSearchParams(window.location.search).get('addon') || '').split(',').map((x) => x.trim()).filter(Boolean); } catch (e) { return []; }
+  })();
+
   const ADDON_DEFS = [
     // Removed Aug 2026 - 'Real film' add-on withdrawn. Backend slug 'film' still
     // exists, so past bookings render correctly; restore this line to re-offer it.
     { slug: 'bw', label: T('Classic Black & White add-on'), learnMoreUrl: localizeUrl('https://waileaphoto.com/black-and-white-upgrade') },
     { slug: 'apo_lens', label: T('Leica APO lens upgrade'), learnMoreUrl: localizeUrl('https://waileaphoto.com/the-apo-difference') },
+    { slug: 'dream_lens', label: T('The Dream Lens Experience — Impressionist fine-art portraits'), priceLabel: '$99', learnMoreUrl: localizeUrl('https://waileaphoto.com/dream-lens') },
     // Removed Nov 2026 - 'free camera upgrade for posting a review' is an incentivized review,
     // which Google, Tripadvisor and Yelp prohibit (and the FTC's 2024 review rule covers).
     // Backend slug 'camera_upgrade_review' still exists so past bookings render correctly.
@@ -603,8 +610,10 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       ADDON_DEFS.forEach((addon) => {
         const applies = !addon.sessionSlugs || addon.sessionSlugs.includes(slug);
         this.addonRows[addon.slug].hidden = !applies;
-        this.addonInputs[addon.slug].checked = false;
+        // ?addon=dream_lens (from the Dream Lens page) arrives with that upgrade already ticked
+        this.addonInputs[addon.slug].checked = applies && PRESELECTED_ADDONS.includes(addon.slug);
       });
+      if (this.extrasDetails && ADDON_DEFS.some((a) => this.addonInputs[a.slug].checked)) this.extrasDetails.open = true;
       this.sunrisePunctualityRow.hidden = slug !== 'sunrise-max';
       this.sunrisePunctualityCheckbox.checked = false;
       // Weddings include 15 guests and take up to 100; other sessions stay at 20.

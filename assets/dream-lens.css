@@ -1,0 +1,35 @@
+/* Wailea Photo — The Dream Lens Experience (Dec 2026).
+   Layout only. Typography, colors, buttons and the slideshow come from pricing-ed.css
+   and luxe-theme.css exactly as on Sessions & Pricing; this file adds the few pieces
+   that page doesn't have. */
+
+/* hero: same treatment as the pricing hero, framed on the seated couple */
+body.dream-lens .phero img{object-position:50% 62%}
+/* "Discover the artistry": the Explore-more outline button, placed on the hero */
+body.dream-lens .dl-cue{display:inline-block;margin-top:34px;padding:16px 34px;border:1px solid rgba(255,250,242,.85);color:#fffaf2;background:rgba(36,32,28,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;
+  transition:background .4s,color .4s}
+body.dream-lens .dl-cue:hover{background:#fffaf2;color:#24201c}
+body.dream-lens #artistry{scroll-margin-top:70px}
+
+/* the gallery's text column has no session number or price, so the meta line leads it */
+body.dream-lens .txt > .meta:first-child{margin-top:0}
+
+/* the upgrade: the "honest" band, holding one column of text */
+body.dream-lens .honest .txt{max-width:640px}
+body.dream-lens .honest .txt .price{margin-top:5vh}
+body.dream-lens .honest .txt .meta{margin-top:8px}
+body.dream-lens .honest .acts{margin-top:40px}
+
+/* phones: justified body copy with hyphenation; stacked slideshow keeps photo proportions */
+@media (max-width:900px){
+  body.dream-lens .txt p,body.dream-lens .honest .lead{text-align:justify;-webkit-hyphens:auto;hyphens:auto;max-width:none}
+  body.dream-lens .txt p.note{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+  body.dream-lens #heritage .frame{aspect-ratio:4/5}
+  body.dream-lens .honest{margin:10vh 0 0;padding:9vh 7vw}
+  body.dream-lens .honest .acts .btn{width:100%;text-align:center}
+}
+body.dream-lens main{overflow-x:clip}
+/* paragraphs keep the spacing pricing-ed.css gives .txt p (its main-p reset otherwise zeroes it) */
+body.dream-lens main .txt p{margin-top:18px}
+body.dream-lens main .txt .meta + p{margin-top:22px}
