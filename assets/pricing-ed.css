@@ -42,10 +42,11 @@ button.btn{border:0;cursor:pointer}
 .sess.flip .stage{order:2}
 .stage{position:relative;outline:none}
 .frame{position:relative;height:min(74vh,760px)}
-.frame .g{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%) scale(1.015);opacity:0;
+/* centered with inset+auto margins, not translate(-50%): a photo still loading has no size, and a size-based shift made it appear off-center then drift into place */
+.frame .g{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;transform:scale(1.015);opacity:0;
   transition:opacity 1.1s var(--ease),transform 2.4s var(--ease);border-radius:2px;
   box-shadow:0 2px 4px rgba(20,17,14,.18),0 18px 34px -8px rgba(20,17,14,.45),0 54px 80px -22px rgba(20,17,14,.6)}
-.frame .g.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.frame .g.is-on{opacity:1;transform:scale(1)}
 .frame .g.land{width:100%;height:auto}
 .frame .g.port{height:100%;width:auto}
 .ctl{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:22px;font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:var(--ink-dim)}
