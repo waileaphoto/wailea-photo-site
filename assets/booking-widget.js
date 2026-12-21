@@ -1376,6 +1376,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
             value: result.booking.total_price_cents / 100,
             booking_system: 'wailea',
             session_type: this.state.slug,
+            ...this.journeyParams(),
             items: [{ item_id: this.state.slug, item_name: this.state.name, quantity: 1 }],
           });
         }
