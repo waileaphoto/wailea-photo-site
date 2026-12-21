@@ -151,6 +151,62 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
     return DEPOSIT_CENTS_BY_SLUG[slug] ?? DEFAULT_DEPOSIT_CENTS;
   }
 
+
+  // --- Booking journey (Dec 21, 2026) -------------------------------------------------
+  // One random id per opening of this form, so the weekly report can follow real
+  // sequences (saw the calendar > saw a dated price > ... > paid) instead of comparing
+  // unrelated event totals. Carries no name, email, phone or anything typed.
+  function newJourneyId() {
+    try {
+      const a = new Uint8Array(10); crypto.getRandomValues(a);
+      return Array.from(a, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
+    } catch (_) { return (Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(16, '0').slice(0, 20); }
+  }
+  function deviceClass() {
+    try {
+      if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) return 'mobile';
+      return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+    } catch (_) { return 'desktop'; }
+  }
+  // "source / medium" for this visitor's first tagged visit, in the same spirit as the
+  // revenue report's traffic source. Labels only; never a click id or a full URL.
+  function journeySource() {
+    try {
+      const a = captureAttribution();
+      const clean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '-').slice(0, 24);
+      if (!a) return 'direct / untagged';
+      if (a.utm_source) return `${clean(a.utm_source)} / ${clean(a.utm_medium || 'tagged')}`;
+      const f = a.first || {};
+      if (f.gclid || f.gbraid || f.wbraid) return 'google / cpc';
+      if (f.fbclid) return 'meta / click';
+      if (f.msclkid) return 'bing / cpc';
+      const host = clean(a.landing_referrer || f.referrer || '');
+      if (!host) return 'direct / untagged';
+      if (/google\./.test(host)) return 'google / organic';
+      if (/bing\./.test(host)) return 'bing / organic';
+      if (/facebook|instagram/.test(host)) return 'meta / social';
+      return `${host} / referral`;
+    } catch (_) { return 'direct / untagged'; }
+  }
+  function priceIncreaseBucket(increaseCents) {
+    const d = Math.round((increaseCents || 0) / 100);
+    if (d <= 0) return '$0';
+    if (d <= 50) return '$1-$50';
+    if (d <= 100) return '$51-$100';
+    if (d <= 150) return '$101-$150';
+    return 'Above $150';
+  }
+  // The parts of a quote that depend on the date. Works with the engine before and after
+  // it reports listPriceCents / holidayFeeCents itself.
+  function priceParts(quote) {
+    const demandCents = Number(quote.demandTierCents) || 0;
+    const holidayCents = quote.holidayFeeCents != null
+      ? Number(quote.holidayFeeCents) || 0
+      : (quote.adjustments || []).filter((a) => /holiday/i.test(a.label || '')).reduce((t, a) => t + (a.amountCents || 0), 0);
+    const listCents = quote.listPriceCents != null ? Number(quote.listPriceCents) : (Number(quote.basePriceCents) || 0) - demandCents;
+    return { listCents, actualCents: Number(quote.totalCents) || 0, holidayCents, demandCents };
+  }
+
   let stripePromise = null;
   function loadStripeJs() {
     if (stripePromise) return stripePromise;
@@ -684,8 +740,9 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.showStep('date');
       this.dateError.textContent = '';
       this.overlay.hidden = false;
+      this.state.journey = { id: newJourneyId(), device: deviceClass(), source: journeySource() };
       if (typeof window.waileaTrack === 'function') {
-        window.waileaTrack('booking_start', { booking_system: 'wailea', session_type: slug });
+        window.waileaTrack('booking_start', { booking_system: 'wailea', session_type: slug, site: location.hostname, device_class: this.state.journey.device, journey_id: this.state.journey.id });
       }
       this.loadMonth();
       this.armConciergeNudge();
@@ -983,6 +1040,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         return;
       }
 
+      if (monthHasOpenings(data)) { this.trackStep('booking_calendar_view'); this.journeyStep('calendar_view'); }
       this.renderScarcity(data.scarcity);
       // Conditions load alongside the grid rather than blocking it — the calendar should
       // never wait on a National Weather Service round trip.
@@ -1098,7 +1156,9 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.state.selectedDate = day.date;
       this.state.selectedSlot = null;
       this.state.priceAboveList = false;
+      this.state.price = null;
       this.trackStep('booking_date_selected');
+      this.journeyStep('date_selected');
       this.renderConditionsForSelectedDate();
       Array.from(this.dayGrid.children).forEach((c) => c.classList.remove('wbw-selected'));
       e?.target?.classList.add('wbw-selected');
@@ -1108,23 +1168,32 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           class: 'wbw-slot-btn',
           onclick: (e) => {
             this.state.selectedSlot = slot;
+            // Told apart because most dates have one start time that is chosen for the
+            // visitor: an automatic selection is not evidence that anyone engaged.
+            const auto = this.autoSelectingTime === true;
+            this.state.timeSelection = auto ? 'auto' : 'manual';
             this.trackStep('booking_time_selected');
+            this.trackStep(auto ? 'booking_time_auto_selected' : 'booking_time_manual_selected');
+            this.journeyStep(auto ? 'time_auto' : 'time_manual');
             this.previewPrice();
             Array.from(this.slotsWrap.children).forEach((c) => c.classList.remove('wbw-selected'));
             e.target.classList.add('wbw-selected');
           },
         }, [`${fmtTime12(slot.startTime)} – ${fmtTime12(slot.endTime)}`]);
         this.slotsWrap.appendChild(btn);
-        if (preferredStartTime && slot.startTime === preferredStartTime) btn.click();
+        if (preferredStartTime && slot.startTime === preferredStartTime) { this.autoSelectingTime = true; try { btn.click(); } finally { this.autoSelectingTime = false; } }
       });
       // Most dates have exactly one start time (set by the sun). Choose it so Continue
       // works straight away instead of stopping people with "pick a time".
       if (!this.state.selectedSlot && day.slots.length === 1 && this.slotsWrap.firstChild) {
-        this.slotsWrap.firstChild.click();
+        this.autoSelectingTime = true;
+        try { this.slotsWrap.firstChild.click(); } finally { this.autoSelectingTime = false; }
       }
     }
 
     goToDetails() {
+      this.trackStep('booking_continue_click');
+      this.journeyStep('continue_click');
       if (!this.state.selectedDate || !this.state.selectedSlot) {
         this.dateError.textContent = T('Please pick a date and time first.');
         this.flagField(this.state.selectedDate ? this.slotsWrap : this.dayGrid);
@@ -1137,6 +1206,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       }
       this.showStep('details');
       this.trackStep('booking_details_view');
+      this.journeyStep('details_view');
       if (this.state.priceAboveList) this.trackStep('booking_details_view_above_list');
       this.refreshQuote();
     }
@@ -1173,7 +1243,10 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         // Dated price is above the listed price (holiday fee and/or demand tier). Tracked as
         // its own event names so the weekly report can compare how many people continue
         // when the price they see matches the pricing page and when it does not.
-        this.state.priceAboveList = Boolean(quote.demandTierCents || (quote.adjustments && quote.adjustments.length));
+        this.state.price = priceParts(quote);
+        this.state.priceAboveList = this.state.price.actualCents > this.state.price.listCents;
+        this.trackStep('booking_price_displayed');
+        this.journeyStep('price_displayed');
         if (this.state.priceAboveList) this.trackStep('booking_price_above_list');
         this.datePriceNote.textContent = T('{total} total · {deposit} today to reserve, balance at the end of your session.', {
           total: quote.totalFormatted,
@@ -1307,6 +1380,8 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           });
         }
         if (this.state.priceAboveList) this.trackStep('begin_checkout_above_list');
+        if (result.quote && result.quote.totalCents != null && result.quote.demandTierCents != null) this.state.price = priceParts(result.quote);
+        this.journeyStep('checkout_start', { bookingReference: this.state.bookingReference });
 
         this.paymentSummary.innerHTML = '';
         this.paymentSummary.appendChild(el('div', { class: 'wbw-quote-row wbw-total' }, [
@@ -1429,8 +1504,51 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           if (this.state.stepsTracked[key]) return;
           this.state.stepsTracked[key] = true;
         }
-        window.waileaTrack(eventName, Object.assign({ booking_system: 'wailea', session_type: this.state.slug }, extra || {}));
+        window.waileaTrack(eventName, Object.assign({ booking_system: 'wailea', session_type: this.state.slug }, this.journeyParams(), extra || {}));
+        if (eventName === 'booking_form_blocked') this.journeyStep('validation_failed', { detail: (extra && extra.reason) || 'unknown' });
       } catch (_) { /* analytics must never get in the way of a booking */ }
+    }
+
+    // Non-personal context added to every funnel event: which site, phone or desktop, how
+    // the time was chosen, and the advertised price against the price actually shown.
+    journeyParams() {
+      const j = (this.state && this.state.journey) || {};
+      const out = { site: location.hostname, device_class: j.device, journey_id: j.id };
+      if (this.state && this.state.timeSelection) out.time_selection = this.state.timeSelection;
+      const p = this.state && this.state.price;
+      if (p) {
+        out.list_price = p.listCents / 100;
+        out.actual_price = p.actualCents / 100;
+        out.price_increase = (p.actualCents - p.listCents) / 100;
+        out.price_increase_bucket = priceIncreaseBucket(p.actualCents - p.listCents);
+        out.holiday_adjustment = p.holidayCents / 100;
+        out.demand_adjustment = p.demandCents / 100;
+      }
+      return out;
+    }
+
+    // Posts one step of this journey to the booking engine, which is what the weekly
+    // report reads for sequential conversion. Best-effort and silent: a failure here must
+    // never be visible to someone booking.
+    journeyStep(step, extra) {
+      try {
+        const j = this.state && this.state.journey;
+        if (!j) return;
+        j.sent = j.sent || {};
+        const key = step + ':' + ((extra && (extra.detail || extra.bookingReference)) || '');
+        if (j.sent[key]) return;
+        j.sent[key] = true;
+        const p = this.state.price || {};
+        fetch(API_BASE + '/api/funnel', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            journeyId: j.id, step, site: location.hostname, sessionType: this.state.slug, device: j.device, source: j.source,
+            listCents: p.listCents, actualCents: p.actualCents, holidayCents: p.holidayCents, demandCents: p.demandCents,
+          }, extra || {})),
+        }).catch(() => {});
+      } catch (_) { /* never in the way of a booking */ }
     }
 
     // Fires the GA4 purchase event with the booking's real total value, so
@@ -1450,6 +1568,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         currency: 'USD',
         booking_system: 'wailea',
         session_type: this.state.slug,
+        ...this.journeyParams(),
         items: [{
           item_id: this.state.slug,
           item_name: this.state.name,
@@ -1457,6 +1576,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           quantity: 1,
         }],
       });
+      this.journeyStep('deposit_paid', { bookingReference: this.state.bookingReference });
     }
 
     // Fires a GA4 "booking_abandoned" event for a booking that was created on the
