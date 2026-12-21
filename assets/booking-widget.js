@@ -100,6 +100,28 @@
   const FREE_HOLD_MINUTES = 30;
   const EMAIL_RE = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
 
+  // Email sanity check that never locks a real address out (Dec 21, 2026). An address that
+  // looks mistyped gets one "is this right?" prompt; pressing Continue again with the same
+  // address accepts it, so unusual but valid addresses always get through.
+  const EMAIL_TYPO_DOMAINS = {
+    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com',
+    'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.comm': 'gmail.com',
+    'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.con': 'hotmail.com',
+    'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com',
+    'icloud.con': 'icloud.com', 'icloud.co': 'icloud.com', 'iclould.com': 'icloud.com', 'icoud.com': 'icloud.com',
+  };
+  function emailSuspicion(raw) {
+    const email = String(raw || '').trim();
+    const at = email.lastIndexOf('@');
+    if (at < 1 || at === email.length - 1) return { hard: true };
+    const domain = email.slice(at + 1).toLowerCase();
+    const fix = EMAIL_TYPO_DOMAINS[domain];
+    if (fix) return { suggestion: email.slice(0, at + 1) + fix };
+    if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)) return { odd: true };
+    return null;
+  }
+
   function fmtTime12Safe(value) {
     const [hourText, minute = '00'] = String(value || '').split(':');
     const hour = Number(hourText);
@@ -1207,12 +1229,23 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         this.trackStep('booking_form_blocked', { reason: 'name_email' }, 'blocked:name_email');
         return;
       }
-      // A mistyped address means no confirmation email and a card charged for nothing the
-      // client can find again, so catch it here rather than after payment.
-      if (!EMAIL_RE.test(String(this.emailInput.value).trim())) {
+      // A mistyped address means no confirmation email, so ask once. The same address
+      // submitted a second time is taken as confirmed.
+      const emailValue = String(this.emailInput.value).trim();
+      const suspicion = emailSuspicion(emailValue);
+      if (suspicion && suspicion.hard) {
         this.detailsError.textContent = T('Please check your email address.');
         this.flagField(this.emailInput);
         this.trackStep('booking_form_blocked', { reason: 'email_format' }, 'blocked:email_format');
+        return;
+      }
+      if (suspicion && this.state.emailConfirmedAs !== emailValue) {
+        this.state.emailConfirmedAs = emailValue;
+        this.detailsError.textContent = suspicion.suggestion
+          ? T('Did you mean {suggestion}? If {email} is correct, press Continue again.', { suggestion: suspicion.suggestion, email: emailValue })
+          : T('Please double-check your email: {email}. If it is correct, press Continue again.', { email: emailValue });
+        this.flagField(this.emailInput);
+        this.trackStep('booking_form_blocked', { reason: 'email_confirm' }, 'blocked:email_confirm');
         return;
       }
       if (!this.policyCheckbox.checked) {
