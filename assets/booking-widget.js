@@ -147,8 +147,25 @@
   const DEFAULT_DEPOSIT_CENTS = 5000;
   // Keep in sync with DEPOSIT_CENTS_BY_SLUG in booking-engine/src/routes/bookings.js.
 const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini-sunset': 2000, 'road-to-hana': 2000, 'last-half-sunset': 5000, 'wedding-elopement': 10000, 'elopement-photography': 10000, 'surprise-proposal': 10000 };  
+  // Deposits come from the booking engine (Dec 21, 2026): the calendar, quote and
+  // session-prices responses each carry the deposit for the session, and whatever the
+  // engine says wins. The table above is only the fallback for an engine that has not
+  // answered yet, so a deposit is never a single hardcoded figure for every session.
+  const ENGINE_DEPOSITS = {};
+  function rememberDeposit(slug, cents) {
+    if (slug && Number.isFinite(Number(cents)) && Number(cents) > 0) ENGINE_DEPOSITS[slug] = Number(cents);
+  }
   function depositCentsFor(slug) {
-    return DEPOSIT_CENTS_BY_SLUG[slug] ?? DEFAULT_DEPOSIT_CENTS;
+    return ENGINE_DEPOSITS[slug] ?? DEPOSIT_CENTS_BY_SLUG[slug] ?? DEFAULT_DEPOSIT_CENTS;
+  }
+  // "$450" on a calendar date, "$450.50" only when there are cents.
+  function fmtDollarsShort(cents) {
+    const d = (Number(cents) || 0) / 100;
+    return '$' + (Number.isInteger(d) ? d.toLocaleString('en-US') : d.toFixed(2));
+  }
+  function fmtDateLong(dateStr, opts) {
+    try { return new Date(`${dateStr}T12:00:00`).toLocaleDateString(LOCALE, opts || { weekday: 'long', month: 'long', day: 'numeric' }); }
+    catch (_) { return dateStr; }
   }
 
 
@@ -475,12 +492,17 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.scarcityNote = el('div', { class: 'wbw-scarcity' });
       // DRAFT (Nov 16): the price appears here, under the chosen time, so the total on the
       // next step is never the first time someone sees it.
-      this.datePriceNote = el('div', { class: 'wbw-quote-note wbw-date-price', style: 'font-weight:600;margin:8px 0;' });
+      this.datePriceNote = el('div', { class: 'wbw-quote-note wbw-date-price', hidden: 'hidden' });
+      // After a date and time are chosen: what is being booked, what it costs in total,
+      // what is paid today and what is left. Replaces the one-line price note.
+      this.dateSummary = el('div', { class: 'wbw-summary', hidden: 'hidden', 'aria-live': 'polite' });
+      // Offered only when a nearby open date really is cheaper, from this month's live prices.
+      this.flexHint = el('button', { type: 'button', class: 'wbw-flex-hint', hidden: 'hidden', onclick: () => this.takeFlexDate() });
       this.holdWrap = this.buildHoldRow();
       const nextBtn = el('button', { class: 'wbw-btn', onclick: () => this.goToDetails() }, [T('Continue')]);
       step.append(
         this.scarcityNote, nav, this.dayGrid, this.calendarStatus, this.calendarEmpty,
-        this.slotsWrap, this.datePriceNote, this.conditionsNote, this.dateError, nextBtn, this.holdWrap,
+        this.slotsWrap, this.datePriceNote, this.dateSummary, this.flexHint, this.conditionsNote, this.dateError, nextBtn, this.holdWrap,
         el('div', { class: 'wbw-quote-note wbw-gallery-promise' }, [GALLERY_PROMISE]),
         el('div', { class: 'wbw-quote-note' }, [CASH_DISCOUNT_NOTE])
       );
@@ -618,7 +640,9 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         addonsWrap,
       ]);
 
+      this.detailsSummary = el('div', { class: 'wbw-summary wbw-summary-compact' });
       step.append(
+        this.detailsSummary,
         el('div', { class: 'wbw-field' }, [el('label', {}, [T('Name')]), this.nameInput]),
         el('div', { class: 'wbw-field' }, [el('label', {}, [T('Email')]), this.emailInput]),
         el('div', { class: 'wbw-field' }, [el('label', {}, [T('Phone')]), this.phoneInput]),
@@ -723,6 +747,8 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       if (this.addonsDetails) this.addonsDetails.open = false;
       if (this.extrasDetails) this.extrasDetails.open = false;
       if (this.datePriceNote) this.datePriceNote.innerHTML = '';
+      if (this.dateSummary) { this.dateSummary.innerHTML = ''; this.dateSummary.hidden = true; }
+      if (this.flexHint) this.flexHint.hidden = true;
       this.holdForm.hidden = false;
       this.holdStatus.textContent = '';
       this.holdStatus.classList.remove('wbw-hold-error');
@@ -1057,17 +1083,23 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           class: `wbw-day${hasSlots && !isPast ? ' wbw-available' : ''}${isPast ? ' wbw-day-past' : ''}`,
           disabled: (hasSlots && !isPast) ? undefined : 'disabled',
           title: isPast ? T('This date has passed') : (hasSlots ? undefined : T('Sold out')),
+          'data-date': day.date,
           onclick: (e) => this.selectDate(day, e),
-        }, [String(dayNum)]);
+        }, (hasSlots && !isPast)
+          ? [el('span', { class: 'wbw-day-num' }, [String(dayNum)]), el('span', { class: 'wbw-day-price' }, [])]
+          : [String(dayNum)]);
         if (isPast || !hasSlots) btn.disabled = true;
         this.dayGrid.appendChild(btn);
       });
+      this.state.monthData = data;
+      rememberDeposit(this.state.slug, data.depositCents);
+      this.paintPrices(data, token);
 
       if (this.state.preselect && this.state.preselect.date.startsWith(`${y}-${m}`)) {
         const requested = this.state.preselect;
         this.state.preselect = null;
         const day = data.days.find((candidate) => candidate.date === requested.date);
-        const dayButton = Array.from(this.dayGrid.querySelectorAll('.wbw-day')).find((button) => Number(button.textContent) === Number(requested.date.slice(-2)));
+        const dayButton = Array.from(this.dayGrid.querySelectorAll('.wbw-day')).find((button) => button.getAttribute('data-date') === requested.date);
         const slot = day?.slots?.find((candidate) => !requested.startTime || candidate.startTime === requested.startTime);
         if (day && dayButton && slot) this.selectDate(day, { target: dayButton }, slot.startTime);
         else {
@@ -1161,7 +1193,12 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.journeyStep('date_selected');
       this.renderConditionsForSelectedDate();
       Array.from(this.dayGrid.children).forEach((c) => c.classList.remove('wbw-selected'));
-      e?.target?.classList.add('wbw-selected');
+      // The date cell now holds a number and a price, so a tap can land on either span.
+      const dayBtn = this.dayGrid.querySelector(`[data-date="${day.date}"]`) || e?.target;
+      dayBtn?.classList?.add('wbw-selected');
+      this.state.selectedDay = day;
+      if (this.dateSummary) { this.dateSummary.innerHTML = ''; this.dateSummary.hidden = true; }
+      this.renderFlexHint();
       this.slotsWrap.innerHTML = '';
       day.slots.forEach((slot) => {
         const btn = el('button', {
@@ -1177,9 +1214,15 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
             this.journeyStep(auto ? 'time_auto' : 'time_manual');
             this.previewPrice();
             Array.from(this.slotsWrap.children).forEach((c) => c.classList.remove('wbw-selected'));
-            e.target.classList.add('wbw-selected');
+            (e.currentTarget || e.target.closest('.wbw-slot-btn') || e.target).classList.add('wbw-selected');
+            this.renderDateSummary(slot.price ? slot.price.totalCents : null);
+            this.renderFlexHint();
           },
-        }, [`${fmtTime12(slot.startTime)} – ${fmtTime12(slot.endTime)}`]);
+        }, [
+          `${fmtTime12(slot.startTime)} – ${fmtTime12(slot.endTime)}`,
+          // The exact total for this time, beside it.
+          el('span', { class: 'wbw-slot-price', 'data-start': slot.startTime }, [slot.price ? ` · ${fmtDollarsShort(slot.price.totalCents)}` : '']),
+        ]);
         this.slotsWrap.appendChild(btn);
         if (preferredStartTime && slot.startTime === preferredStartTime) { this.autoSelectingTime = true; try { btn.click(); } finally { this.autoSelectingTime = false; } }
       });
@@ -1248,11 +1291,145 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         this.trackStep('booking_price_displayed');
         this.journeyStep('price_displayed');
         if (this.state.priceAboveList) this.trackStep('booking_price_above_list');
-        this.datePriceNote.textContent = T('{total} total · {deposit} today to reserve, balance at the end of your session.', {
-          total: quote.totalFormatted,
-          deposit: fmtDollars(depositCentsFor(this.state.slug)),
-        });
-      } catch (_) { this.datePriceNote.textContent = ''; }
+        rememberDeposit(this.state.slug, quote.depositCents);
+        // Keep the calendar, the time button and the summary on the same live figure.
+        forSlot.price = { totalCents: this.state.price.actualCents, listCents: this.state.price.listCents, holidayCents: this.state.price.holidayCents, demandCents: this.state.price.demandCents };
+        if (this.state.selectedDay) this.paintDayPrice(this.state.selectedDay);
+        this.refreshSlotPrices();
+        this.renderDateSummary(quote.totalCents);
+        this.renderFlexHint();
+      } catch (_) { /* the calendar price stays; the full quote still appears on the next step */ }
+    }
+
+    // Dated price on every open calendar date. Uses the prices the engine sends with the
+    // calendar; an engine that does not send them yet is asked for a quote per open time
+    // instead, a few at a time, so the calendar itself never waits on prices.
+    async paintPrices(data, token) {
+      try {
+        const open = (data.days || []).filter((d) => !d.past && d.slots.length > 0);
+        const need = [];
+        open.forEach((day) => day.slots.forEach((slot) => { if (!slot.price) need.push([day, slot]); }));
+        open.forEach((day) => this.paintDayPrice(day));
+        if (need.length) {
+          let next = 0;
+          const slug = this.state.slug;
+          const worker = async () => {
+            while (next < need.length && this.loadToken === token) {
+              const [day, slot] = need[next++];
+              try {
+                const q = await api('POST', '/api/quote', { sessionType: slug, date: day.date, startTime: slot.startTime, partySize: 2, addonSlugs: [] });
+                const p = priceParts(q);
+                rememberDeposit(slug, q.depositCents);
+                if (!slot.price) slot.price = { totalCents: p.actualCents, listCents: p.listCents, holidayCents: p.holidayCents, demandCents: p.demandCents };
+              } catch (_) { /* that date simply shows no price */ }
+              if (this.loadToken !== token) return;
+              this.paintDayPrice(day);
+            }
+          };
+          await Promise.all(Array.from({ length: Math.min(6, need.length) }, worker));
+        }
+        if (this.loadToken !== token) return;
+        if (open.some((d) => d.slots.some((sl) => sl.price))) {
+          this.trackStep('booking_price_displayed');
+          this.journeyStep('price_displayed');
+        }
+        this.refreshSlotPrices();
+        this.renderFlexHint();
+      } catch (_) { /* prices are an addition; the calendar works without them */ }
+    }
+
+    dayMinCents(day) {
+      const totals = (day.slots || []).map((sl) => (sl.price ? sl.price.totalCents : null)).filter((v) => v != null);
+      return totals.length ? Math.min(...totals) : null;
+    }
+
+    paintDayPrice(day) {
+      const btn = this.dayGrid.querySelector(`[data-date="${day.date}"]`);
+      const tag = btn && btn.querySelector('.wbw-day-price');
+      if (!tag) return;
+      const totals = (day.slots || []).map((sl) => (sl.price ? sl.price.totalCents : null)).filter((v) => v != null);
+      if (!totals.length) return;
+      const min = Math.min(...totals);
+      // "From" only when the times on this date really differ in price.
+      const varies = new Set(totals).size > 1;
+      tag.textContent = '';
+      if (varies) tag.appendChild(el('span', { class: 'wbw-day-from' }, [T('from')]));
+      tag.appendChild(document.createTextNode(fmtDollarsShort(min)));
+      btn.setAttribute('aria-label', varies
+        ? T('{date}, from {price}', { date: fmtDateLong(day.date), price: fmtDollarsShort(min) })
+        : T('{date}, {price}', { date: fmtDateLong(day.date), price: fmtDollarsShort(min) }));
+    }
+
+    refreshSlotPrices() {
+      const day = this.state && this.state.selectedDay;
+      if (!day || !this.slotsWrap) return;
+      this.slotsWrap.querySelectorAll('.wbw-slot-price').forEach((tag) => {
+        const slot = day.slots.find((sl) => sl.startTime === tag.getAttribute('data-start'));
+        tag.textContent = slot && slot.price ? ` · ${fmtDollarsShort(slot.price.totalCents)}` : '';
+      });
+    }
+
+    // Session, date and Maui time, the total, what is paid today and what is left.
+    summaryNodes(totalCents, depositCents) {
+      const slot = this.state.selectedSlot;
+      const when = `${fmtDateLong(this.state.selectedDate)} · ${slot ? fmtTime12(slot.startTime) : ''} ${T('Hawaii time')}`;
+      const deposit = depositCents != null ? depositCents : depositCentsFor(this.state.slug);
+      const line = (label, value, cls) => el('div', { class: `wbw-summary-row${cls ? ' ' + cls : ''}` }, [el('span', {}, [label]), el('span', {}, [value])]);
+      const nodes = [
+        el('div', { class: 'wbw-summary-name' }, [this.state.name]),
+        el('div', { class: 'wbw-summary-when' }, [when]),
+      ];
+      if (totalCents != null) {
+        nodes.push(
+          line(T('Session total'), fmtDollars(totalCents)),
+          line(T('Deposit due today'), fmtDollars(deposit), 'wbw-summary-due'),
+          line(T('Remaining balance'), fmtDollars(Math.max(0, totalCents - deposit))),
+          el('div', { class: 'wbw-summary-note' }, [T('Balance due at the end of your session on {date}.', { date: fmtDateLong(this.state.selectedDate, { month: 'long', day: 'numeric' }) })])
+        );
+      }
+      return nodes;
+    }
+
+    renderDateSummary(totalCents) {
+      if (!this.dateSummary || !this.state.selectedSlot) return;
+      this.dateSummary.replaceChildren(...this.summaryNodes(totalCents));
+      this.dateSummary.hidden = false;
+    }
+
+    // "Flexible dates? Save $100 on December 22." Only when an open date within three days
+    // is genuinely cheaper than the one chosen, using the prices on this calendar.
+    renderFlexHint() {
+      const hint = this.flexHint;
+      if (!hint) return;
+      hint.hidden = true;
+      this.state.flexDate = null;
+      const data = this.state.monthData;
+      const sel = this.state.selectedDay;
+      if (!data || !sel) return;
+      const chosen = this.state.selectedSlot && this.state.selectedSlot.price ? this.state.selectedSlot.price.totalCents : this.dayMinCents(sel);
+      if (chosen == null) return;
+      const dayNumber = (d) => Date.parse(`${d}T12:00:00Z`) / 86400000;
+      let best = null;
+      (data.days || []).forEach((day) => {
+        if (day.past || !day.slots.length || day.date === sel.date) return;
+        const gap = Math.abs(dayNumber(day.date) - dayNumber(sel.date));
+        const min = this.dayMinCents(day);
+        if (gap > 3 || min == null || min >= chosen) return;
+        const saving = chosen - min;
+        if (!best || saving > best.saving || (saving === best.saving && gap < best.gap)) best = { day, saving, gap };
+      });
+      if (!best || best.saving < 1000) return;
+      this.state.flexDate = best.day;
+      hint.textContent = T('Flexible dates? Save {amount} on {date}.', { amount: fmtDollarsShort(best.saving), date: fmtDateLong(best.day.date, { month: 'long', day: 'numeric' }) });
+      hint.hidden = false;
+      this.trackStep('booking_flex_date_shown');
+    }
+
+    takeFlexDate() {
+      const day = this.state && this.state.flexDate;
+      if (!day) return;
+      this.trackStep('booking_flex_date_chosen');
+      this.selectDate(day, null);
     }
 
     selectedAddonSlugs() {
@@ -1275,16 +1452,35 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         return;
       }
       this.state.lastQuote = quote;
+      rememberDeposit(this.state.slug, quote.depositCents);
+      const parts = priceParts(quote);
+      // Everything the date itself adds is part of the session price. What the client
+      // chooses (a larger group, upgrades) is listed after it.
+      const isChoice = (a) => /group size/i.test(a.label || '');
+      const isHoliday = (a) => /holiday/i.test(a.label || '');
+      const dateAdjustments = quote.adjustments.filter((a) => !isChoice(a));
+      const choiceAdjustments = quote.adjustments.filter(isChoice);
+      const sessionPriceCents = quote.basePriceCents + dateAdjustments.reduce((t, a) => t + (a.amountCents || 0), 0);
+      const depositCents = depositCentsFor(this.state.slug);
       this.quoteBox.innerHTML = '';
-      this.quoteBox.appendChild(row(T('Base price'), fmtDollars(quote.basePriceCents)));
-      quote.adjustments.forEach((a) => this.quoteBox.appendChild(row(T(a.label), fmtDollars(a.amountCents))));
+      this.quoteBox.appendChild(row(T('Session price'), fmtDollars(sessionPriceCents)));
+      const breakdown = el('details', { class: 'wbw-breakdown' }, [
+        el('summary', {}, [T('Price breakdown')]),
+        row(T('Listed session price'), fmtDollars(parts.listCents)),
+      ]);
+      dateAdjustments.forEach((a) => breakdown.appendChild(row(isHoliday(a) ? T('Holiday dates (December 20–31)') : T(a.label), fmtDollars(a.amountCents))));
+      if (parts.demandCents > 0) breakdown.appendChild(row(T('High-demand time (limited availability)'), fmtDollars(parts.demandCents)));
+      this.quoteBox.appendChild(breakdown);
+      choiceAdjustments.forEach((a) => this.quoteBox.appendChild(row(T(a.label), fmtDollars(a.amountCents))));
       quote.addons.forEach((a) => this.quoteBox.appendChild(row(T(a.label), fmtDollars(a.amountCents))));
       this.quoteBox.appendChild(row(T('Total'), quote.totalFormatted, true));
       this.quoteBox.appendChild(el('div', { class: 'wbw-due-today' }, [
         el('div', { class: 'wbw-due-today-label' }, [T('Due Today:')]),
-        el('div', { class: 'wbw-due-today-amount' }, [fmtDollars(depositCentsFor(this.state.slug))]),
+        el('div', { class: 'wbw-due-today-amount' }, [fmtDollars(depositCents)]),
       ]));
+      this.quoteBox.appendChild(row(T('Remaining balance, due at the end of your session'), fmtDollars(Math.max(0, quote.totalCents - depositCents))));
       this.quoteBox.appendChild(el('div', { class: 'wbw-quote-note' }, [CASH_DISCOUNT_NOTE]));
+      if (this.detailsSummary) this.detailsSummary.replaceChildren(...this.summaryNodes(null));
 
       function row(label, value, isTotal) {
         return el('div', { class: `wbw-quote-row${isTotal ? ' wbw-total' : ''}` }, [
@@ -1384,10 +1580,8 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         this.journeyStep('checkout_start', { bookingReference: this.state.bookingReference });
 
         this.paymentSummary.innerHTML = '';
-        this.paymentSummary.appendChild(el('div', { class: 'wbw-quote-row wbw-total' }, [
-          el('span', {}, [`${this.state.name} — ${fmtDateLocal(this.state.selectedDate)} ${fmtTime12(this.state.selectedSlot.startTime)}`]),
-          el('span', {}, [fmtDollars(result.booking.total_price_cents)]),
-        ]));
+        this.paymentSummary.classList.add('wbw-summary');
+        this.paymentSummary.replaceChildren(...this.summaryNodes(result.booking.total_price_cents, result.booking.deposit_cents));
         this.payBtn.textContent = T('Pay {amount} Deposit', { amount: fmtDollars(result.booking.deposit_cents) });
 
         this.showStep('payment');
@@ -1621,7 +1815,28 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
     if (widget.state) widget.trackAbandoned('left_page');
   });
 
+  // "Reserve your date with $50 today" beside every Book button, before the calendar is
+  // opened. The amount is the engine's deposit for that session, fetched once per page.
+  async function annotateDeposits() {
+    const buttons = Array.from(document.querySelectorAll('[data-book-session]'));
+    if (!buttons.length) return;
+    let manual = {};
+    try {
+      const data = await apiWithTimeout('GET', '/api/session-prices', 8000);
+      (data.sessions || []).forEach((sess) => { rememberDeposit(sess.slug, sess.depositCents); if (sess.bookingMode === 'manual') manual[sess.slug] = true; });
+    } catch (_) { /* older engine: the per-session fallback table applies */ }
+    buttons.forEach((btn) => {
+      const slug = btn.getAttribute('data-book-session');
+      const holder = btn.parentElement;
+      if (!slug || !holder || manual[slug] || holder.parentElement.querySelector(`.wbw-deposit-line[data-for="${slug}"]`)) return;
+      holder.parentElement.insertBefore(el('p', { class: 'wbw-deposit-line', 'data-for': slug }, [
+        T('Reserve your date with {deposit} today. The balance is paid at the end of your session.', { deposit: fmtDollarsShort(depositCentsFor(slug)) }),
+      ]), holder);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    try { annotateDeposits(); } catch (_) { /* never in the way of booking */ }
     document.querySelectorAll('[data-book-session]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
