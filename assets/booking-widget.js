@@ -412,7 +412,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
     // "Hold this time — free, for 30 minutes." No card, no form: just an email. For the
     // person who wants to check with their spouse and would otherwise close the tab.
     buildHoldRow() {
-      this.holdEmailInput = el('input', { type: 'email', placeholder: 'you@example.com', class: 'wbw-hold-email' });
+      this.holdEmailInput = el('input', { type: 'email', name: 'email', autocomplete: 'email', autocapitalize: 'off', inputmode: 'email', placeholder: 'you@example.com', class: 'wbw-hold-email' });
       this.holdBtn = el('button', {
         class: 'wbw-btn wbw-btn-secondary wbw-hold-btn',
         onclick: () => this.placeHold(),
@@ -428,7 +428,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
 
     buildDetailsStep() {
       const step = el('div', { class: 'wbw-step', hidden: 'hidden' });
-      this.partySizeInput = el('input', { type: 'number', min: '1', max: '20', value: '2', oninput: () => this.refreshQuote() });
+      this.partySizeInput = el('input', { type: 'number', inputmode: 'numeric', min: '1', max: '20', value: '2', oninput: () => this.refreshQuote() });
       this.partySizeHint = el('div', { class: 'wbw-hint', hidden: 'hidden' }, [T('15 guests included, $20 each after. Beach weddings: up to 30 guests. Private property: up to 100.')]);
       const partyField = el('div', { class: 'wbw-field' }, [el('label', {}, [T('Party size')]), this.partySizeInput, this.partySizeHint]);
 
@@ -457,15 +457,23 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         addonsWrap.appendChild(addonRow);
       });
 
-      this.nameInput = el('input', { type: 'text', placeholder: T('Full name') });
+      // name/autocomplete let a phone offer the contact card instead of making people type
+      // (Dec 21, 2026). Without them iOS and Chrome autofill stay silent in this form.
+      this.nameInput = el('input', { type: 'text', name: 'name', autocomplete: 'name', autocapitalize: 'words', placeholder: T('Full name') });
       this.emailInput = el('input', {
         type: 'email',
+        name: 'email',
+        autocomplete: 'email',
+        autocapitalize: 'off',
+        autocorrect: 'off',
+        spellcheck: 'false',
+        inputmode: 'email',
         placeholder: 'you@example.com',
         // Capture the lead the moment we have a usable email, before payment, so someone
         // who abandons from here is recoverable instead of invisible.
         onblur: () => this.captureLead(),
       });
-      this.phoneInput = el('input', { type: 'tel', placeholder: '(808) 555-1234' });
+      this.phoneInput = el('input', { type: 'tel', name: 'tel', autocomplete: 'tel', inputmode: 'tel', placeholder: '(808) 555-1234' });
       // Defaults checked — this is a day-of logistics reminder (location, map link), not
       // marketing, but it's still opt-in and easy to uncheck for anyone who'd rather not.
       this.smsOptInCheckbox = el('input', { type: 'checkbox', checked: true });
@@ -1067,6 +1075,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
     selectDate(day, e, preferredStartTime = null) {
       this.state.selectedDate = day.date;
       this.state.selectedSlot = null;
+      this.state.priceAboveList = false;
       this.trackStep('booking_date_selected');
       this.renderConditionsForSelectedDate();
       Array.from(this.dayGrid.children).forEach((c) => c.classList.remove('wbw-selected'));
@@ -1106,6 +1115,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       }
       this.showStep('details');
       this.trackStep('booking_details_view');
+      if (this.state.priceAboveList) this.trackStep('booking_details_view_above_list');
       this.refreshQuote();
     }
 
@@ -1138,6 +1148,11 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           addonSlugs: [],
         });
         if (this.state.selectedSlot !== forSlot) return; // a newer tap won
+        // Dated price is above the listed price (holiday fee and/or demand tier). Tracked as
+        // its own event names so the weekly report can compare how many people continue
+        // when the price they see matches the pricing page and when it does not.
+        this.state.priceAboveList = Boolean(quote.demandTierCents || (quote.adjustments && quote.adjustments.length));
+        if (this.state.priceAboveList) this.trackStep('booking_price_above_list');
         this.datePriceNote.textContent = T('{total} total · {deposit} today to reserve, balance at the end of your session.', {
           total: quote.totalFormatted,
           deposit: fmtDollars(depositCentsFor(this.state.slug)),
@@ -1169,7 +1184,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.quoteBox.appendChild(row(T('Base price'), fmtDollars(quote.basePriceCents)));
       quote.adjustments.forEach((a) => this.quoteBox.appendChild(row(T(a.label), fmtDollars(a.amountCents))));
       quote.addons.forEach((a) => this.quoteBox.appendChild(row(T(a.label), fmtDollars(a.amountCents))));
-      this.quoteBox.appendChild(row(T('Total'), quote.totalFormatted));
+      this.quoteBox.appendChild(row(T('Total'), quote.totalFormatted, true));
       this.quoteBox.appendChild(el('div', { class: 'wbw-due-today' }, [
         el('div', { class: 'wbw-due-today-label' }, [T('Due Today:')]),
         el('div', { class: 'wbw-due-today-amount' }, [fmtDollars(depositCentsFor(this.state.slug))]),
@@ -1190,6 +1205,14 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         this.detailsError.textContent = T('Name and email are required.');
         this.flagField(!this.nameInput.value ? this.nameInput : this.emailInput);
         this.trackStep('booking_form_blocked', { reason: 'name_email' }, 'blocked:name_email');
+        return;
+      }
+      // A mistyped address means no confirmation email and a card charged for nothing the
+      // client can find again, so catch it here rather than after payment.
+      if (!EMAIL_RE.test(String(this.emailInput.value).trim())) {
+        this.detailsError.textContent = T('Please check your email address.');
+        this.flagField(this.emailInput);
+        this.trackStep('booking_form_blocked', { reason: 'email_format' }, 'blocked:email_format');
         return;
       }
       if (!this.policyCheckbox.checked) {
@@ -1250,6 +1273,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
             items: [{ item_id: this.state.slug, item_name: this.state.name, quantity: 1 }],
           });
         }
+        if (this.state.priceAboveList) this.trackStep('begin_checkout_above_list');
 
         this.paymentSummary.innerHTML = '';
         this.paymentSummary.appendChild(el('div', { class: 'wbw-quote-row wbw-total' }, [
