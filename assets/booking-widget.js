@@ -93,7 +93,7 @@
 
   // Shown wherever the balance is mentioned, and on the date step too, so the payment
   // terms are never a surprise discovered at the card field.
-  const CASH_DISCOUNT_NOTE = T('Enjoy a cash discount and save on credit card fees by paying the remaining balance at the end of the session in Cash or Zelle.');
+  const CASH_DISCOUNT_NOTE = T('Pay the remaining balance at the end of your session in cash or by Zelle at no extra cost. Paying it by credit card or Venmo adds a $30 fee.');
 
   const GALLERY_PROMISE = T('Your edited gallery is delivered in under 48 hours — before you fly home.');
 
@@ -277,6 +277,38 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       return await apiWithTimeout('GET', path, AVAILABILITY_TIMEOUT_MS);
     } catch (err) {
       return await apiWithTimeout('GET', path, AVAILABILITY_TIMEOUT_MS);
+    }
+  }
+
+  // A booking-server update takes the calendar offline for up to about a minute. Rather
+  // than show an error straight away, keep asking quietly for RETRY_WINDOW_MS. Only
+  // outages are retried (no connection, a timeout, a 5xx or a non-JSON gateway page): a
+  // 4xx is a real answer and is reported at once. stillWanted() ends the loop as soon as
+  // the visitor moves to another month or closes the form.
+  const RETRY_WINDOW_MS = 60000;
+  async function fetchAvailabilityPatiently(slug, year, monthNum, stillWanted) {
+    const path = `/api/availability?sessionType=${slug}&month=${year}-${String(monthNum).padStart(2, '0')}`;
+    const deadline = Date.now() + RETRY_WINDOW_MS;
+    let wait = 1000;
+    for (;;) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), Math.max(1000, Math.min(20000, deadline - Date.now())));
+      try {
+        const res = await fetch(API_BASE + path, { method: 'GET', signal: controller.signal });
+        let json = null;
+        try { json = await res.json(); } catch (_) { /* a gateway error page, not our API */ }
+        if (res.ok && json) return json;
+        const err = new Error((json && json.error) || 'Request failed');
+        err.permanent = res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429;
+        throw err;
+      } catch (err) {
+        if (err.permanent || !stillWanted() || Date.now() + wait >= deadline) throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      if (!stillWanted()) throw new Error('superseded');
+      wait = Math.min(wait + 1000, 5000);
     }
   }
 
@@ -1036,16 +1068,16 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.calendarStatus.hidden = false;
       const hintTimer = setTimeout(() => {
         if (this.loadToken === token) {
-          this.calendarStatus.textContent = T('Still checking — the calendar is waking up. Just a few more seconds.');
+          this.calendarStatus.textContent = T('Still checking. This can take up to a minute, and the calendar will appear by itself.');
         }
       }, COLD_START_HINT_MS);
 
       let data;
       try {
-        data = await fetchAvailability(this.state.slug, y, monthNum);
+        data = await fetchAvailabilityPatiently(this.state.slug, y, monthNum, () => this.loadToken === token && !this.overlay.hidden);
       } catch (err) {
         clearTimeout(hintTimer);
-        if (this.loadToken !== token) return;
+        if (this.loadToken !== token || this.overlay.hidden) return;
         this.setCalendarBusy(false);
         this.calendarStatus.hidden = true;
         this.showCalendarError();
