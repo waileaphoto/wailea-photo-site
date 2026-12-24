@@ -259,6 +259,17 @@
         <button type="submit">Save notes</button>
       </form>
     </div>
+    <div class="move-panel" id="lastHalfPanel" hidden>
+      <button type="button" id="addLastHalfBtn">Add Last Half</button>
+      <div id="lastHalfError" class="error"></div>
+      <div id="lastHalfReview" class="contact-review" hidden>
+        <strong>Add the Last Half of Sunset</strong>
+        <div id="lastHalfSummary"></div>
+        <p>Nothing is sent to the client. The calendar event is updated, and the added time counts toward the team's openings.</p>
+        <button type="button" id="confirmLastHalfBtn">Add it to this booking</button>
+      </div>
+    </div>
+    <div id="lastHalfResult" class="move-result" style="margin-top:12px;"></div>
     <div class="move-panel" id="movePanel" hidden>
       <strong>Move this website booking</strong>
       <form id="moveForm" novalidate>
@@ -802,6 +813,9 @@
       ['Email', b.client_email || '—'],
       ['Phone', b.client_phone || '—'],
       ['Party size', b.party_size || 1],
+      ...(b.source === 'wp' && bookingAddons(b).length
+        ? [['Upgrades', bookingAddons(b).map((addon) => `${addonName(addon)} (${fmtDollars(addon.amountCents || 0)})`).join(', ')]]
+        : []),
       ...(b.location ? [['Location', b.location_override ? `${b.location} (set for this booking)` : b.location]] : []),
     ];
     if (b.source === 'airbnb') {
@@ -875,6 +889,13 @@
     document.getElementById('notesForm').hidden = true;
     document.getElementById('editNotesBtn').hidden = false;
     document.getElementById('editNotesBtn').textContent = b.team_notes ? 'Edit notes' : 'Add notes';
+    const canAddLastHalf = canMove && b.session_type_slug === 'first-half-sunset'
+      && !bookingAddons(b).some((addon) => addon.slug === 'double-sunset');
+    document.getElementById('lastHalfPanel').hidden = !canAddLastHalf;
+    document.getElementById('addLastHalfBtn').hidden = false;
+    document.getElementById('lastHalfReview').hidden = true;
+    document.getElementById('lastHalfError').textContent = '';
+    document.getElementById('lastHalfResult').textContent = '';
     document.getElementById('movePanel').hidden = !canMove;
     document.getElementById('cancelPanel').hidden = !canCancel;
     document.getElementById('cancelReason').value = '';
@@ -1235,6 +1256,75 @@
     } finally {
       button.disabled = false;
       button.textContent = 'Save location';
+    }
+  });
+
+  function bookingAddons(booking) {
+    try {
+      const addons = JSON.parse(booking.addons_json || '[]');
+      return Array.isArray(addons) ? addons : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // The checkout wording for this one is a sales line, too long for a row here.
+  function addonName(addon) {
+    return addon.slug === 'double-sunset' ? 'Last Half of Sunset' : (addon.label || addon.slug);
+  }
+
+  // The booking system works out the new time and price; this only shows them for review.
+  document.getElementById('addLastHalfBtn').addEventListener('click', async (event) => {
+    if (!selectedBooking || selectedBooking.source !== 'wp') return;
+    const button = event.currentTarget;
+    const booking = selectedBooking;
+    const error = document.getElementById('lastHalfError');
+    error.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Checking…';
+    try {
+      const plan = await api('GET', `/api/admin/bookings/${booking.id}/last-half`);
+      if (selectedBooking?.id !== booking.id) return;
+      const oldBalance = Number(booking.total_price_cents || 0) - Number(booking.deposit_cents || 0);
+      document.getElementById('lastHalfSummary').innerHTML = [
+        `Time: ${fmtTime12(plan.start_time)}–${fmtTime12(plan.previous_end_time)} → ${fmtTime12(plan.start_time)}–${fmtTime12(plan.end_time)}`,
+        `Price: ${fmtDollars(plan.price_cents)} added`,
+        `Balance due: ${fmtDollars(oldBalance)} → ${fmtDollars(plan.balance_cents)}`,
+      ].map((line) => `<div>${escapeHtml(line)}</div>`).join('');
+      document.getElementById('lastHalfReview').hidden = false;
+      button.hidden = true;
+    } catch (err) {
+      error.textContent = err.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Add Last Half';
+    }
+  });
+
+  document.getElementById('confirmLastHalfBtn').addEventListener('click', async (event) => {
+    if (!selectedBooking || selectedBooking.source !== 'wp') return;
+    const button = event.currentTarget;
+    const error = document.getElementById('lastHalfError');
+    error.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Adding…';
+    try {
+      const updated = await api('POST', `/api/admin/bookings/${selectedBooking.id}/last-half`, { confirmed: true });
+      selectedBooking = {
+        ...selectedBooking,
+        end_time: updated.end_time,
+        addons_json: updated.addons_json,
+        total_price_cents: updated.total_price_cents,
+      };
+      const resultMessage = `Last Half added. Now ${fmtTime12(updated.start_time)}–${fmtTime12(updated.end_time)}, balance due ${fmtDollars(updated.balance_cents)}. ${updated.calendarSynced ? 'Calendar updated. ' : ''}Nothing was sent to the client.`;
+      await loadMonth();
+      await openModal(selectedBooking);
+      document.getElementById('lastHalfResult').textContent = resultMessage;
+    } catch (err) {
+      error.textContent = err.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Add it to this booking';
     }
   });
 
