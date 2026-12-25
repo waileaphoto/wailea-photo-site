@@ -1707,7 +1707,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         el('p', {}, [T('Booking reference: {ref}', { ref: this.state.bookingReference })]),
         el('p', {}, [T('{session} — {date} at {time} (Hawaii time).', { session: this.state.name, date: fmtDateLocal(this.state.selectedDate), time: fmtTime12(this.state.selectedSlot.startTime) })]),
         el('p', { class: 'wbw-quote-note' }, [T("Payment status: {status}. A confirmation email is on its way once it's fully processed.", { status: paymentIntent.status })]),
-        el('a', { class: 'wbw-btn', href: `${API_BASE}/api/bookings/${this.state.bookingId}/ics`, target: '_blank', style: 'display:block;margin-top:16px;text-decoration:none;' }, [T('Add to Calendar')]),
+        el('a', { class: 'wbw-btn', href: `${API_BASE}/api/bookings/${this.state.bookingId}/ics?ref=${encodeURIComponent(this.state.bookingReference || "")}`, target: '_blank', style: 'display:block;margin-top:16px;text-decoration:none;' }, [T('Add to Calendar')]),
         el('button', { class: 'wbw-btn wbw-btn-secondary', style: 'margin-top:10px;', onclick: () => this.close() }, [T('Done')])
       );
       this.showStep('success');
