@@ -760,6 +760,9 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.sunrisePunctualityCheckbox.checked = false;
       // Weddings include 15 guests and take up to 100; other sessions stay at 20.
       this.partySizeInput.max = (slug === 'wedding-elopement' || slug === 'elopement-photography') ? '100' : '20';
+      // A booking link made for a party (e.g. by someone's AI assistant) arrives with its size.
+      const wantedParty = Number(preselect?.partySize);
+      if (Number.isInteger(wantedParty) && wantedParty >= 1 && wantedParty <= Number(this.partySizeInput.max)) this.partySizeInput.value = String(wantedParty);
       this.partySizeHint.hidden = !(slug === 'wedding-elopement' || slug === 'elopement-photography');
       this.textConfirmCheckbox.checked = false;
       this.floristContactCheckbox.checked = false;
@@ -1704,7 +1707,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         el('p', {}, [T('Booking reference: {ref}', { ref: this.state.bookingReference })]),
         el('p', {}, [T('{session} — {date} at {time} (Hawaii time).', { session: this.state.name, date: fmtDateLocal(this.state.selectedDate), time: fmtTime12(this.state.selectedSlot.startTime) })]),
         el('p', { class: 'wbw-quote-note' }, [T("Payment status: {status}. A confirmation email is on its way once it's fully processed.", { status: paymentIntent.status })]),
-        el('a', { class: 'wbw-btn', href: `${API_BASE}/api/bookings/${this.state.bookingId}/ics`, target: '_blank', style: 'display:block;margin-top:16px;text-decoration:none;' }, [T('Add to Calendar')]),
+        el('a', { class: 'wbw-btn', href: `${API_BASE}/api/bookings/${this.state.bookingId}/ics?ref=${encodeURIComponent(this.state.bookingReference || "")}`, target: '_blank', style: 'display:block;margin-top:16px;text-decoration:none;' }, [T('Add to Calendar')]),
         el('button', { class: 'wbw-btn wbw-btn-secondary', style: 'margin-top:10px;', onclick: () => this.close() }, [T('Done')])
       );
       this.showStep('success');
@@ -1887,14 +1890,15 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       const target = document.querySelector(`[data-book-session="${CSS.escape(openSlug)}"]`);
       if (target) {
         // Optional &date=YYYY-MM-DD&startTime=HH:MM (e.g. from the concierge's
-        // booking links) preselects the exact slot instead of just the session.
+        // booking links) preselects the exact slot instead of just the session, and
+        // &partySize=N fills in the number of people.
         const date = deepLink.get('date');
         const startTime = deepLink.get('startTime');
         if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
           widget.open(
             target.getAttribute('data-book-session'),
             target.getAttribute('data-session-name') || T('Your Session'),
-            { date, startTime: startTime && /^\d{2}:\d{2}$/.test(startTime) ? startTime : null }
+            { date, startTime: startTime && /^\d{2}:\d{2}$/.test(startTime) ? startTime : null, partySize: deepLink.get('partySize') }
           );
         } else {
           target.click();
