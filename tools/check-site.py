@@ -9,7 +9,7 @@ and nothing noticed. Run it before you push; CI runs it on every push and PR.
 
 --fix handles the two things a machine can do correctly on its own: syncing the
 footer out of footer.html, and regenerating sitemap.xml from each page's own
-dateModified. Everything else needs a human, because it needs a sentence written
+dateModified and photos. Everything else needs a human, because it needs a sentence written
 about the page rather than a field filled in.
 """
 import glob
@@ -19,6 +19,8 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from urllib.parse import quote
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://waileaphoto.com'
@@ -83,6 +85,28 @@ def date_modified(name):
     return max(found) if found else None
 
 
+def page_images(name):
+    """Photos on a page, for the image entries in the sitemap: real <img> files of our own
+    with a description. The description itself stays on the page, where search reads it."""
+    found = []
+    for tag in re.findall(r'<img\b[^>]*>', read(name)):
+        src = re.search(r'\ssrc="([^"]+)"', tag)
+        alt = re.search(r'\salt="([^"]+)"', tag)
+        if not src or not alt or 'logo' in alt.group(1).lower():
+            continue
+        path = src.group(1).split('?')[0].replace(SITE + '/', '').lstrip('/')
+        if not re.match(r'assets/.*\.(jpe?g|webp)$', path, re.I):
+            continue
+        path = path.replace('%20', ' ')
+        # Phones get a smaller "-sm" copy; list the full-size one where there is one.
+        full = re.sub(r'-sm(\.\w+)$', r'\1', path)
+        if os.path.exists(os.path.join(ROOT, full)):
+            path = full
+        if os.path.exists(os.path.join(ROOT, path)) and path not in found:
+            found.append(path)
+    return found
+
+
 def fix_sitemap():
     path = os.path.join(ROOT, 'sitemap.xml')
     urls = re.findall(r'<loc>\s*(.*?)\s*</loc>', io.open(path, encoding='utf-8').read())
@@ -93,7 +117,8 @@ def fix_sitemap():
             urls.append('%s/%s' % (SITE, slug(name)))
             added.append(slug(name))
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">', '']
     for u in urls:
         s = url_slug(u)
         d = date_modified(s + '.html') if os.path.exists(os.path.join(ROOT, s + '.html')) else None
@@ -101,6 +126,10 @@ def fix_sitemap():
         out.append('    <loc>%s</loc>' % u)
         if d:
             out.append('    <lastmod>%s</lastmod>' % d)
+        if os.path.exists(os.path.join(ROOT, s + '.html')):
+            for img in page_images(s + '.html'):
+                out.append('    <image:image><image:loc>%s/%s</image:loc></image:image>'
+                           % (SITE, xml_escape(quote(img))))
         out.append('  </url>')
     out += ['', '</urlset>']
     io.open(path, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
