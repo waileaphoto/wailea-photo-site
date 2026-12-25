@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171716">
+  
+  <!-- Analytics & Tracking -->
+  <script defer src="assets/analytics.js"></script>
+  <script src="assets/fb-pixel.js"></script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=823300302049467&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+  <script src="assets/pinterest-tag.js"></script>
+
+  <!-- Page Title & Meta -->
+  <title>Book with Your AI Assistant | Wailea Photo</title>
+  <meta name="description" content="Ask Claude, ChatGPT, Gemini, Perplexity, Muse or Grok to find open dates and prices for a Wailea Photo or Maui Mini Session, then finish on our own booking page.">
+  <link rel="canonical" href="https://waileaphoto.com/book-with-ai">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Preload Hero Assets -->
+  <link rel="preload" as="image" href="assets/pricing/first-half-sunset-01.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/pricing/first-half-sunset-01.webp" media="(max-width: 767px)" fetchpriority="high">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book Your Maui Photo Session with an AI Assistant">
+  <meta property="og:description" content="Ask Claude, ChatGPT, Gemini, Perplexity, Muse or Grok to find open dates and prices for a Wailea Photo or Maui Mini Session, then finish on our own booking page.">
+  <meta property="og:image" content="https://waileaphoto.com/assets/pricing/first-half-sunset-01.webp">
+  <meta property="og:image:alt" content="A family walking hand in hand through the surf in Wailea">
+  <meta property="og:url" content="https://waileaphoto.com/book-with-ai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Book Your Maui Photo Session with an AI Assistant">
+  <meta name="twitter:description" content="Ask Claude, ChatGPT, Gemini, Perplexity, Muse or Grok to find open dates and prices for a Wailea Photo or Maui Mini Session, then finish on our own booking page.">
+  <meta name="twitter:image" content="https://waileaphoto.com/assets/pricing/first-half-sunset-01.webp">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "@id":"https://waileaphoto.com/book-with-ai",
+    "url":"https://waileaphoto.com/book-with-ai",
+    "name":"Book with your AI assistant",
+    "description":"How to find open dates and prices and book a Wailea Photo or Maui Mini Session with Claude, ChatGPT, Gemini, Perplexity, Muse or Grok.",
+    "datePublished":"2026-12-25",
+    "dateModified":"2026-12-25",
+    "isPartOf":{"@type":"WebSite","@id":"https://waileaphoto.com/#website","name":"Wailea Photo","url":"https://waileaphoto.com/"},
+    "publisher":{"@id":"https://waileaphoto.com/#organization"}
+  }
+  </script>
+  
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://waileaphoto.com/"},
+      {"@type":"ListItem","position":2,"name":"Sessions & Pricing","item":"https://waileaphoto.com/pricing"},
+      {"@type":"ListItem","position":3,"name":"Book with AI","item":"https://waileaphoto.com/book-with-ai"}
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=20261107d"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-latin-300-normal.woff2" crossorigin data-ed><link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-300-normal.woff2" crossorigin data-ed><link rel="stylesheet" href="assets/concierge-widget.css" data-ed><link rel="stylesheet" href="assets/editorial.css?v=20261107a" data-ed>
+
+  <style>
+    /* Hero Container Setup */
+    .page-hero-responsive {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: flex-start;
+      padding: 36px 24px;
+      box-sizing: border-box;
+      overflow: hidden;
+      background-color: #171716;
+    }
+
+    @media (min-width: 768px) {
+      .page-hero-responsive {
+        aspect-ratio: 16 / 9;
+        padding: 56px 48px;
+      }
+    }
+
+    .page-hero-responsive picture,
+    .page-hero-responsive picture img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      z-index: 0;
+    }
+
+    /* Hero Gradient Overlay */
+    .page-hero-responsive::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(23, 23, 22, 0.75) 0%, rgba(23, 23, 22, 0.3) 50%, rgba(23, 23, 22, 0) 80%);
+      z-index: 1;
+    }
+
+    .page-hero-responsive .hero-content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    /* H1 Typography matched explicitly to H2 section standards */
+    .page-hero-responsive h1 {
+      font-family: "Cormorant", Georgia, serif !important;
+      font-size: clamp(2.2rem, 5vw, 3.2rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
+      color: #ffffff !important;
+      margin: 8px 0 0 !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* Hero Subtitle matched to body paragraph standards */
+    .hero-subtitle {
+      font-family: "Jost", system-ui, -apple-system, sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.6 !important;
+      font-weight: 400 !important;
+      color: rgba(255, 255, 255, 0.92) !important;
+      margin-top: 14px !important;
+    }
+
+    .hero-byline {
+      margin-top: 18px !important;
+      font-family: "Jost", system-ui, -apple-system, sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    /* Custom Component Extensions */
+    .location-note { margin: 28px 0 0; padding: 22px 24px; border-left: 2px solid #b69557; background: #f3ecdf; }
+    .location-note strong { display: block; margin-bottom: 7px; font: 600 11px/1.2 "Jost", sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .map-actions { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .map-actions a { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 5px; color: #fff; font: 600 12px/1 "Jost", sans-serif; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+    .map-google { background: #3f76d3; } .map-apple { background: #171716; }
+    .arrival-list { margin: 20px 0 0; padding: 0; list-style: none; }
+    .arrival-list li { padding: 14px 0; border-top: 1px solid rgba(23, 23, 22, .15); }
+    .arrival-list strong { font-weight: 600; }
+    .ai-wrap { max-width: 760px; margin: 0 auto; padding: 64px 24px 8px; }
+    .ai-wrap h2 { font: 400 clamp(30px, 4vw, 42px)/1.15 "Cormorant", Georgia, serif; margin: 0 0 16px; }
+    .ai-wrap p, .ai-wrap li { font-size: 17px; line-height: 1.7; }
+    .ai-chat { margin: 24px 0 0; padding: 0; list-style: none; }
+    .ai-chat li { max-width: 88%; margin: 0 0 12px; padding: 14px 18px; border-radius: 14px; background: rgba(27,25,23,.06); }
+    .ai-chat li.you { margin-left: auto; background: #dfe9e8; color: #1b1917; }
+    .ai-chat b { display: block; font: 600 12px/1.4 "Jost", sans-serif; margin-bottom: 4px; }
+    .ai-address { display: block; margin: 16px 0; padding: 14px 16px; border: 1px solid rgba(27,25,23,.25); border-radius: 6px; font: 500 16px/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
+    .ai-list { margin: 20px 0 0; padding: 0; list-style: none; }
+    .ai-list li { padding: 16px 0; border-top: 1px solid rgba(27,25,23,.15); }
+  </style>
+<link rel="stylesheet" href="assets/luxe-theme.css?v=20261107e" data-ed>
+</head>
+<body>
+
+<header class="site-header ed"><a href="index.html#top" class="brand">Wailea Photo</a><div class="header-right"><div class="ed-pills"><button class="ed-pill ed-ask" type="button" data-ed-concierge aria-label="Ask the Wailea Photo Concierge">Concierge</button><a class="ed-pill ed-book" href="pricing.html#sessions">Book Now</a></div><button class="menu-open-btn" aria-expanded="false">MENU</button></div></header>
+
+<nav class="menu ed" aria-hidden="true"><button class="menu-close" aria-label="Close menu">×</button><a href="index.html#story-paths">Photography</a><a href="pricing.html">Sessions &amp; Pricing</a><a href="index.html#experience">Our Family</a><a href="atlas.html">Guides</a><a href="index.html#reviews">Reviews</a><a href="faq.html">FAQ &amp; Contact</a><div class="menu-foot"><a href="tides.html">Tides &amp; Sunset Times</a><a href="what-to-wear-maui-photos.html">What to Wear</a><a href="the-apo-difference.html">The APO Difference</a><a href="our-florist">Our Florist</a><a href="https://waileaphoto.pic-time.com/client" target="_blank" rel="noopener">Client Hall of Fame</a><a href="corporate-events.html">Corporate Events</a><a href="tel:+18082985188">808.298.5188</a></div></nav>
+
+<main>
+  <!-- HERO SECTION -->
+  <section class="page-hero-responsive">
+    <picture>
+      <source media="(min-width: 768px)" srcset="assets/pricing/first-half-sunset-01.webp" width="1600" height="900">
+      <img src="assets/pricing/first-half-sunset-01.webp" width="1080" height="1350" alt="A family walking hand in hand through the surf in Wailea" loading="eager" fetchpriority="high">
+    </picture>
+    <div class="hero-content-wrapper reveal visible">
+      <div class="eyebrow" style="color: #e0d0b8;">SESSIONS &amp; PRICING</div>
+      <h1 style="font-family: "Cormorant", Georgia, serif !important; font-size: clamp(2.2rem, 5vw, 3.2rem) !important; font-weight: 500 !important; line-height: 1.15 !important;">Book with your AI assistant</h1>
+      <p class="hero-subtitle" style="font-family: "Jost", system-ui, -apple-system, sans-serif !important; font-size: 0.98rem !important; line-height: 1.6 !important;">Ask for a date. Get real openings and exact prices.</p>
+    </div>
+  </section>
+
+  <section class="ai-wrap">
+    <h2>Tell it what you have in mind.</h2>
+    <p>Your assistant can look at our live calendar, compare sessions, and give you a booking link with your time already chosen. You finish on our website.</p>
+    <ul class="ai-chat" aria-label="Example conversation">
+      <li class="you"><b>You</b>There are four of us in Wailea in February. Is there a sunset photo session on the 10th?</li>
+      <li><b>Your assistant</b>First Half of Sunset is open on Wednesday, February 10 at 5:17 PM. It is 30 minutes and $450 for the four of you, with a $50 deposit. Would you like me to set up the booking?</li>
+      <li class="you"><b>You</b>Yes please.</li>
+      <li><b>Your assistant</b>Here is your link. Check the details, then pay the deposit on Wailea Photo’s page to reserve the time. The deposit is not refundable, and you can reschedule any time before the session starts.</li>
+    </ul>
+    <p>This is an example. Your assistant will show the dates and prices that are open when you ask.</p>
+  </section>
+
+  <section class="ai-wrap" id="connect">
+    <h2>Connect your assistant.</h2>
+    <p>Connecting lets it check our calendar directly. There is no account to create with us. When it asks for an address, use this one:</p>
+    <code class="ai-address">https://book.waileaphoto.com/mcp</code>
+    <ul class="ai-list">
+      <li><strong>Claude:</strong> <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Wailea%20Photo&amp;connectorUrl=https%3A%2F%2Fbook.waileaphoto.com%2Fmcp" target="_blank" rel="noopener">Add Wailea Photo to Claude</a>, then confirm.</li>
+      <li><strong>Grok, Perplexity and Gemini:</strong> open the connectors or connected apps settings, choose to add a custom one, and paste the address.</li>
+      <li><strong>Muse:</strong> ask it to create a connector and give it the address.</li>
+      <li><strong>ChatGPT:</strong> some work plans can add a custom app with the address. On any other plan, use the list below.</li>
+    </ul>
+    <p>Not connected? Give any assistant that can read the web this page: <a href="https://waileaphoto.com/open-dates">waileaphoto.com/open-dates</a>. It lists our open dates, prices and booking links. For 20-minute sessions, use <a href="https://mauiminisession.com/open-dates">mauiminisession.com/open-dates</a>.</p>
+  </section>
+
+  <section class="ai-wrap" id="privacy">
+    <h2>What we see, and what we don’t.</h2>
+    <p>Your assistant sends us only the search: the session, dates, time and number of people. The connection does not ask for your name, email or card, and we cannot see your conversation.</p>
+    <p>Our server notes which kind of search was made and which assistant asked, and uses the network address of the request to limit misuse. We do not sell this information or use it for advertising.</p>
+    <p>When you book, you enter your name, email and phone on our own form so we can photograph your session and send your confirmation. Stripe handles the card payment. Your assistant’s own privacy policy covers what you type to it.</p>
+    <p>Questions about your information? Write to <a href="mailto:photo@waileaphoto.com">photo@waileaphoto.com</a>.</p>
+  </section>
+
+  <section class="faq-list">
+    <div class="section-head reveal visible">
+      <div class="chapter">QUICK ANSWERS</div>
+      <h2>Before you book.</h2>
+    </div>
+    <details class="faq-item" open>
+      <summary>Is my time held while I decide?</summary>
+      <p>No. The time is yours once you pay the deposit on our booking page.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can my assistant pay for me?</summary>
+      <p>Our connection never takes a card. Please check the details, agree to the session policies and pay the deposit yourself.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Need help?</summary>
+      <p>Call or text 808-298-5188 or email photo@waileaphoto.com. We answer personally.</p>
+    </details>
+  </section>
+
+  <!-- CALL TO ACTION SECTION -->
+  <section id="reserve" class="reserve short">
+    <div class="chapter">READY FOR YOUR SESSION?</div>
+    <h2>Let's make something beautiful.</h2>
+    <a class="button" href="pricing.html#sessions">View Sessions &amp; Pricing</a>
+  </section>
+</main>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-mark-col">
+<div class="mark">Wailea <i>·</i> Photo</div>
+<p>A family-run photography studio in Wailea, Maui — photographing families, couples and weddings for more than 25 years.</p>
+</div>
+<div class="footer-col">
+<h5>Explore</h5>
+<a href="index.html#story-paths">Photography</a>
+<a href="pricing.html">Sessions &amp; Pricing</a>
+<a href="index.html#experience">Our Family</a>
+<a href="index.html#reviews">Reviews</a>
+<a href="atlas.html">Guides</a>
+<a href="what-to-wear-maui-photos.html">Guide: What to Wear</a>
+</div>
+<div class="footer-col">
+<h5>Services</h5>
+<a href="maui-family-photographer.html">Family Portraits</a>
+<a href="maui-couples-photographer.html">Couples &amp; Proposals</a>
+<a href="maui-maternity-photographer.html">Maternity</a>
+<a href="maui-vow-renewal-photographer.html">Vow Renewals</a>
+<a href="maui-wedding-photographer.html">Weddings</a>
+<a href="maui-signature-wedding.html">Signature Wedding</a>
+<a href="maui-elopement-photographer.html">Elopements</a>
+<a href="maui-senior-portrait-photographer.html">Senior Portraits</a>
+<a href="the-apo-difference.html">The APO Difference</a>
+<a href="our-florist">Our Florist</a>
+<a href="tides.html">Tides &amp; Sunset Times</a>
+<a href="maui-family-reunion-photographer.html">Family Reunions</a>
+<a href="corporate-events.html">Corporate Events</a>
+<a href="art.html">Art</a>
+<a href="black-and-white-upgrade.html">Black &amp; White Upgrade</a>
+<a href="kodak-film-upgrade.html">Kodak Film Upgrade</a>
+<a href="maui-impressionism-photography.html">Impressionism Photography</a>
+<a href="dream-lens.html">The Dream Lens Experience</a>
+<a href="our-personal-maui-restaurant-reviews.html">Maui Restaurant Reviews</a>
+<a href="https://waileaphoto.pic-time.com/client" target="_blank" rel="noopener">Client Hall of Fame</a>
+<a href="faq.html">FAQ &amp; Contact</a>
+</div>
+<div class="footer-col">
+<h5>Wailea Resorts</h5>
+<a href="grand-wailea-photographer.html">Grand Wailea</a>
+<a href="four-seasons-maui-wailea-photographer.html">Four Seasons Maui</a>
+<a href="andaz-maui-wailea-photographer.html">Andaz Maui</a>
+<a href="fairmont-kea-lani-photographer.html">Fairmont Kea Lani</a>
+<a href="wailea-beach-resort-marriott-photographer.html">Wailea Beach Resort</a>
+</div>
+<div class="footer-col">
+<h5>Connect</h5>
+<a href="https://www.instagram.com/waileaphoto" target="_blank" rel="noopener">See the latest on Instagram</a>
+<a href="https://www.facebook.com/waileaphoto" target="_blank" rel="noopener">Facebook</a>
+<a href="mailto:photo@waileaphoto.com">photo@waileaphoto.com</a>
+<a href="tel:+18082985188">808.298.5188</a>
+</div>
+</div>
+<div class="footer-bottom">
+<div>WAILEA PHOTO · MAUI, HAWAII</div>
+<div>© <span id="year"></span> WAILEA PHOTO</div>
+</div>
+</footer>
+
+<script src="assets/site.js?v=20261107d"></script>
+<button class="ed-snd" type="button" aria-label="Turn music on" aria-pressed="false" data-src="assets/ambient.mp3"><span class="bars"><i></i><i></i><i></i><i></i></span></button><script data-ed>window.WBW_CONFIG=window.WBW_CONFIG||{apiBase:"https://book.waileaphoto.com"};</script><script src="assets/concierge-widget.js" defer data-ed></script><script src="assets/editorial.js?v=20261107a" defer data-ed></script>
+</body>
+</html>

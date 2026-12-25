@@ -57,3 +57,8 @@ http://www.waileaphoto.com/*   https://waileaphoto.com/:splat  301!
 /zh/parking-sunrise-session-keawakapu-beach.html  /parking-morning-session-wailea-beach  301!
 /hi/parking-sunrise-session-keawakapu-beach  /parking-morning-session-wailea-beach  301!
 /hi/parking-sunrise-session-keawakapu-beach.html  /parking-morning-session-wailea-beach  301!
+
+# Open dates and exact prices as plain pages, written by the booking engine so people and
+# AI assistants that cannot run the calendar still see real openings.
+/open-dates              https://book.waileaphoto.com/open-dates/wailea-photo           200
+/open-dates/:session     https://book.waileaphoto.com/open-dates/wailea-photo/:session  200

@@ -27,10 +27,13 @@ Starting prices; the exact price for a date, time and party size is shown in the
 - A Poetic Wedding in Maui - 90 min, 200+ images, from $2995
 - Elopement Photography - 90 min, 200+ images, from $995
 
-Notes: The Large Family Legacy covers up to 10 people, then $50 per person. A Poetic Wedding in Maui is the all-inclusive wedding package, tax included, for 2027 dates (2026 dates keep $2,599): Native Hawaiian officiant, bouquet, leis and arch, 1.5 hours of photography, beach permit, General Liability Insurance and live streaming; $100 deposit. Elopement Photography is photography only, for couples with their own officiant. The Signature Wedding ($4,800, by inquiry) adds a second photographer, Kodak black & white film and three hours.
+Notes: The Large Family Legacy covers up to 10 people, then $50 per person. A Poetic Wedding in Maui is the all-inclusive wedding package, tax included, for any date: Native Hawaiian officiant, bouquet, leis and arch, 1.5 hours of photography, beach permit, General Liability Insurance and live streaming; $100 deposit. Elopement Photography is photography only, for couples with their own officiant. The Signature Wedding ($4,800, by inquiry) adds a second photographer, Kodak black & white film and three hours.
 
 ## Booking
 - Book online: https://waileaphoto.com/pricing - choose a date and time; a deposit reserves the session and the balance is due at the session.
+- Open dates and exact prices, no calendar needed: https://waileaphoto.com/open-dates - every bookable session with its next open dates, start times, price and a booking link for each time. Read this page to answer "is it available" or "how much on that date". One session at a time: https://waileaphoto.com/open-dates/first-half-sunset (also last-half-sunset, sunrise-max, turquoise-water, babymoon for maternity, surprise-proposal, family-legacy, wedding-elopement, elopement-photography); add ?month=YYYY-MM for a later month.
+- For AI assistants that support connectors: MCP server https://book.waileaphoto.com/mcp (Streamable HTTP, no sign-in, read-only). It finds open times and prepares a booking link. JSON: https://book.waileaphoto.com/api/open-times?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&party_size=4
+- Booking for someone: confirm the session, date, time, party size, total and deposit with them, then give them the booking link. They enter their details, agree to the session policies and pay the deposit themselves. Nothing is held until the deposit is paid. How it works: https://waileaphoto.com/book-with-ai
 - Questions: https://waileaphoto.com/faq or +1-808-298-5188.
 
 ## Services
