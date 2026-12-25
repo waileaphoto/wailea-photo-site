@@ -1,209 +1,503 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://waileaphoto.com/</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-maluaka.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-couple-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-family-seven.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-family-rocks.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-maternity-rocks.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/tripadvisor-travelers-choice-2025.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/k64.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/bw-family.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/running.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/bw-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/walk-sunset.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/balters-tokyo.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/jude-sl3.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/monica.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/andaz-family.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/turquoise-couple.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/bold-family.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/kodak.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/driftwood.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/apo-maternity.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/proposal-crying.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/bw-twirl.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/four-seasons-guests.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/florist-arch.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/maluaka-wedding.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/senior.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/vow.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/turquoise-kids.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/couples-dancing.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/babymoon.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/andaz-tile.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/wbr.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/fairmont.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/grand-wailea.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/corporate.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/pricing</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/pricing-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/first-half-sunset-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/last-half-sunset-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/turquoise-water-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/sunrise-max-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/maternity-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/proposal-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/family-legacy-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/elopement-photography-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/wedding-elopement-00.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/balters.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/dream-lens</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/dream-lens/dream-lens-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/dream-lens/dream-lens-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/dream-lens/dream-lens-05.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/atlas</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Family%20Archive%20Wailea%20Photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-owner-wailea-photo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/laurence-balter</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-owner-wailea-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Laurence%20Balter%20of%20Maui%20Flight%20Academy.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wetzlar6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-leica-store-singapore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-jude-balter-hiking-maui.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/faq</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/gallery-4.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/tides</loc>
     <lastmod>2026-08-05</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/tide-height-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/tides-in-maui.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/corporate-events</loc>
     <lastmod>2026-08-19</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Convention-Photographers.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-legacy-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-candid.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-dinner.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/max-balter</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/bold-colors-golden-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Max%20Balter%20Photographer%20LOW%20RES.jpg.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/jude-balter</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-monochrome-couple-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-leica-m11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-leica-photographer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-monochrome-photographer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-leica-camera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-photographer-wailea-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-wailea-beach.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/solomon-balter</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-mclaren-artura-motion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-photographer-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-self-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-with-zhuoya-christchurch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-sunset-couple-goldenlight.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-couple-sunset-embrace.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-couple-facing-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-couple-storm-clouds.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-couple-close-golden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-wedding-driftwood-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-white-dress-wave-splash.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-bride-bouquet-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-red-dress-dusk-rocks.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-maternity-rocks-surf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-family-group-turquoise.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-mclaren-artura-monaco-harbour.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-balter-mclaren-artura-studio.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-family-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/best-family-photographer-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Family-Sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/WaileaPortrait-IG-697.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-couples-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Maui-Couples-Photographer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/romantic-couples-photographer-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/best-engagement-photos-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/engagement-close.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/L1002796_websize.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/WaileaPortrait-17_websize.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/ProposalRing.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-proposal-photographer</loc>
     <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-proposal-photographer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/engagement-surprise-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/engagement-proposal.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea_Photo-8_websize.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/WaileaPortrait-17_websize.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Engagement-morning-Maluaka.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea%20Photo%20Surprise%20Engagement.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Engagement-crying.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-maternity-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Maui%20Maternity%20Photographer-IG-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Maternity%20at%20sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maternity-in-wailea.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-vow-renewal-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/vowrenewalheader.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/vow-renewals-wailea-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Vow-renewals-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/vow-renewal-wailea-photo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-wedding-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-wedding-bride-veil-beach-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-elopement-sunset-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-collage-film-kiss-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-collage-ceremony-arch-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-collage-rings-lei.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-collage-splash-shoreline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/derick-sebastian-wedding-ceremony-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-wedding-party-group-oceanview-b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-collage-silhouette-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/solomon-work-wedding-driftwood-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-wedding-couple-embrace-beach-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/tripadvisor-travelers-choice-2025.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/best-beaches-maui-family-pictures</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/atlas-family-running-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/atlas-mother-daughter-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-jude-balter-hiking-maui.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/best-time-of-day-family-beach-photos-wailea</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Best-time-of-day-wailea-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/sunset-wailea-andaz-couple.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Sunrise-dreamy-mini-session-wailea-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Maui-Mini-Session-kids.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/parking-sunset-session-mokapu-beach</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/mokapu-beach-sunset-portrait4x5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/mokapu-beach-behind-the-scenes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/mokapu-beach-sunset-wedding.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Andaz%20Maui.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/parking-wedding-maluaka-beach</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Arch-Maluaka.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maluaka-wedding-grass-meeting-point.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maluaka-wedding-three-trees.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maluaka-wedding-shoreline.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/parking-turquoise-water-session-kanaha-beach</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-turquoise-water-family-session.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/family-turquoise.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apuakea-flowers-maui-turquoise.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/wailea-vs-kihei-vs-makena-photo-locations</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/turquoise-water-session2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/the-apo-difference</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/35mmAPOSummicron.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/video-cover.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/the-50mm-Leica-APO-Lens-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apo-6.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/why-we-dont-hide-for-maui-proposals</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/engagement-surprise-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/hide-in-the-bushes-engagement.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/proposal-turn-around-reaction.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/proposal-ring-visible.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/proposal-after-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/balter-family-v5.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/our-personal-maui-restaurant-reviews</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/humble.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Nobu-at-Grand-Wailea-with-Laurence-and-Jude-of-Wailea-Photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/restaurant-wailea-server.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/what-to-wear-maui-photos</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/what-to-wear-photoshoot-wailea-3200.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wailea-photo-white-is-ok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-turquoise-family-beach-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/bold-colors-golden-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/dark-clothing-maui-sunset.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/our-wedding-officiant-pick-for-maui-photography</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/derick-sebastian-officiant-shaka.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/derick-sebastian-wedding-ceremony-maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/derick-sebastian-conch-shell-blessing.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/leica-m9-vs-kodak-portra-160</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/kodak-portra-160-comparison.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/leica-m9-comparison.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/leica-m9-mokapu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/ektacolor-160-mokapu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-owner-wailea-photo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/the-sixty-four-kodachrome-maui-photography</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/the-sixty-four-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/the-sixty-four-sunset-couple.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/the-sixty-four-solo-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/the-sixty-four-look.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/K64-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/K64-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/K200y.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/K64-8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/K64-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/AfterK64.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/black-and-white-upgrade</loc>
     <lastmod>2026-10-01</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/blackandwhite-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/blackandwhite-bw-67.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/blackandwhite-bw-42.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/jude-balter-monochrome-specialist.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/our-florist</loc>
     <lastmod>2026-08-05</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Apuakeas-Flowers-Maui.JPEG</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Mya-Ige-Apuakeas-Flowers-Maui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apuakea-flowers-maui-turquoise.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apuakea-flowers-wailea-morning.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/light-and-bright-wailea-photo-andaz.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/apuakes-flowers-wedding.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/andaz-maui-wailea-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/andaz-maui-wailea-sunset-session.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/andaz-maui-wailea-resort.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/mokapu-beach-andaz-maui-session.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/grand-wailea-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/grand-wailea-family-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Grandwailea2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/GrandWailea3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/four-seasons-maui-wailea-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Couples-photography-four-seasons-maui-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Maternity-session-Four-Seasons-Maui-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/four-seasons-maui-sunrise-family-shoreline-walk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/four-seasons-maui-sunrise-family-toddler.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/four-seasons-maui-family-portrait.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/fairmont-kea-lani-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/fairmont-kea-lani-family-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/fairmont-kea-lani-maternity.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/fairmont-kea-lani-couple.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/wailea-beach-resort-marriott-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-beach-resort-family-sunset2-header.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wailea-beach-resort-family-sunset3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wailea-beach-resort-family-sunset.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-family-reunion-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-dinner.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-candid.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-family-reunion-legacy-portrait.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/catamarantours</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/kai-kanani-maluaka-sunset.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/catamaran-maui-aerial-02.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/helicoptertours</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/hh_9-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Michael_Molokini-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Whale2_13-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Laurence%20Balter%20of%20Maui%20Flight%20Academy.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maternity</loc>
     <lastmod>2026-11-04</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-babymoon-photographer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maternity-in-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maternity-palms.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maternity-sunset-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-maternity-session-wailea.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/snorkelspots</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/snorkel4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/snorkel1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/snorkel2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/snorkel3.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/roadtohana</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/roadtohana.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/haleakala</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-flyby-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-sunset-above-clouds.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-dogs-sunrise-overlook.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-summit-shaka.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/sunscreen</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-sunburn-before-photo-session.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/reef-safe-sunscreen-maui-sunset-portrait.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/luaus</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-polynesian-luau-evening-performance.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-luau-dancers-daylight.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-polynesian-warrior-dance.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-hula-dancers-evening.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/kodak-film-upgrade</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/ektacolor-160-mokapu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/leica-m9-mokapu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-owner-wailea-photo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-impressionism-photography</loc>
     <lastmod>2026-09-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-hero-green-dress-turquoise.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-red-dress-running.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-turquoise-arms-out.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-turquoise-twirl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-sisters-wind.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-pink-dress-shoreline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-idea-blue-dress-dusk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-golden-silhouette.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-girl-running-turquoise-surf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-three-friends-sunset-splash.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-mother-daughter-shoreline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-floral-dress-golden-sun.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-twirl-cream-dress-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-dance-dusk-couple.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Impressionism-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Last-Half-Sunset-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-turquoise-motion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/laurence-balter-owner-wailea-photo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-senior-portrait-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maui-sunset-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maui-orchid-lei.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maui-graduation-cap.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maui-turquoise-water.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-driftwood-coral-dress.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-lava-rock-surf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-purple-gown-lava.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-white-lace-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-white-lace-surf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-dancer-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-moody-coastline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maluaka-floral-dress.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-maluaka-shorebreak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-mokapu-flower-crown.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-mokapu-orchid-lei.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-sunrise-driftwood.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-wailea-ironwood-trees.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-sand-palms-wailea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior-portrait-knit-gown-sunset.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/art</loc>
     <lastmod>2026-10-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-hero-green-dress-turquoise.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/blackandwhite-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-golden-silhouette.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Impressionism-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/impressionism-dance-dusk-couple.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Last-Half-Sunset-2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/parking-morning-session-wailea-beach</loc>
     <lastmod>2026-10-07</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/four-seasons-maui-sunrise-family-shoreline-walk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/four-seasons-maui-sunrise-family-toddler.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wailea-beach-morning-toddler-couple.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/whalewatching</loc>
@@ -212,30 +506,64 @@
   <url>
     <loc>https://waileaphoto.com/haleakalahalfday</loc>
     <lastmod>2026-10-08</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-half-day-crater.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-summit-shaka.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-sunset-above-clouds.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-wedding-cost</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/wedding-ceremony-hires.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-elopement-photographer</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-wedding-couple-embrace-beach-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-elopement-hero-lawn-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-veil-embrace-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-lawn-sunset-kiss.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-lei-kiss.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-molokini-lift.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-beach-lift-hug.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-surf-lift-wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-running-motion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/elopement-collage-lawn-first-look.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/wailea-photo-wedding-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/maui-wedding-bride-veil-beach-bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/home/tripadvisor-travelers-choice-2025.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-signature-wedding</loc>
     <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/signature/arch-sunset.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/signature/rings-lei.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/signature/aisle.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/luxe/hero-silhouette.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/what-to-expect-maui-senior-portrait-session</loc>
     <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-hero-4x5.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/senior/senior-19.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/maui-off-airport-car-rental</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Wailea-Photo-Family-Sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/Hana1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://waileaphoto.com/assets/haleakala-flyby-hero.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://waileaphoto.com/book-with-ai</loc>
     <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://waileaphoto.com/assets/pricing/first-half-sunset-01.webp</image:loc></image:image>
   </url>
 
 </urlset>
