@@ -31,7 +31,9 @@ SITE = 'https://waileaphoto.com'
 # it is noindex,nofollow by design (and skipped by tools/i18n/build.py for the same reason).
 # print-shop.html and frame-preview.html are sample/preview tools served noindex,follow on purpose;
 # they stay out of the sitemap (Google flags noindex URLs submitted in a sitemap) and need no schema.
-NOT_PAGES = {'footer.html', 'atlas-template.html', 'hold-followup.html', 'print-shop.html', 'frame-preview.html'}
+# assistant-policies.html is the privacy policy and terms the assistant directories link to; it is
+# noindex,follow because it has nothing for search visitors.
+NOT_PAGES = {'footer.html', 'atlas-template.html', 'hold-followup.html', 'print-shop.html', 'frame-preview.html', 'assistant-policies.html'}
 
 SM_NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 
