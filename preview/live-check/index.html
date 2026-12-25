@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Live check</title></head><body><pre id="o">running</pre><script>
+const B='https://book.waileaphoto.com',out=[],say=(...a)=>{out.push(a.join(' '));document.getElementById('o').textContent=out.join('\n')};
+const rpc=async(p,method,params={})=>{const r=await fetch(B+p,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});return {s:r.status,t:await r.text()}};
+const call=(p,name,args={})=>rpc(p,'tools/call',{name,arguments:args});
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,12);
+const links=t=>[...new Set(t.match(/https?:\/\/[^\s"\\]+/g)||[])];
+(async()=>{try{
+ say('== /mcp');
+ for(const [m,a] of [['initialize',{protocolVersion:'2025-11-25'}],['tools/list',{}],['resources/list',{}],['resources/read',{uri:'ui://wailea-photo/sessions-v2.html'}],['resources/read',{uri:'ui://wailea-photo/sessions-v1.html'}]]){const r=await rpc('/mcp',m,a);say(m,a.uri||'',r.s,r.t.length,await sha(r.t))}
+ for(const [n,a] of [['list_sessions',{}],['show_photos',{}],['show_photos',{session:'mini-sunset'}],['find_open_times',{session:'first-half-sunset',start_date:'2027-02-09',end_date:'2027-02-12',party_size:7}]]){const r=await call('/mcp',n,a);say(n,JSON.stringify(a),r.s,r.t.length,await sha(r.t))}
+ const C='/chatgpt/mcp',tl=await rpc(C,'tools/list');say('== '+C,tl.s);
+ if(tl.s===200){const tools=JSON.parse(tl.t).result.tools;for(const t of tools)say(t.name,'|',JSON.stringify(t.annotations),'| card',t._meta?.ui?.resourceUri||'none');
+  const init=JSON.parse((await rpc(C,'initialize',{protocolVersion:'2025-11-25'})).t).result;say('name',init.serverInfo.name,init.serverInfo.version);
+  const card=JSON.parse((await rpc(C,'resources/read',{uri:'ui://wailea-photo/open-dates-v1.html'})).t).result.contents[0];say('card',card.text.length,JSON.stringify(card._meta.ui),'booking words:',/booking_url|'Book'/.test(card.text));
+  say('prepare_booking:',(await call(C,'prepare_booking')).t.slice(0,120));
+  const all=new Set();const S=JSON.parse((await call(C,'list_sessions')).t).result.structuredContent.sessions;say('sessions',S.length);
+  const take=async(n,a)=>{const r=await call(C,n,a),j=JSON.parse(r.t).result;if(j.isError)say('ERROR',n,JSON.stringify(a),j.content[0].text);links(JSON.stringify(j.structuredContent)).forEach(x=>all.add(x));return j.structuredContent};
+  await take('list_sessions',{});await take('show_photos',{});for(const s of S){await take('show_photos',{session:s.session});await take('find_open_times',{session:s.session,start_date:'2027-02-08',end_date:'2027-02-20',party_size:3})}
+  const f=await take('find_open_times',{session:'first-half-sunset',start_date:'2027-02-09',end_date:'2027-02-12',party_size:7});f.open_times.forEach(t=>say(t.date,t.start_time,t.total,t.deposit));say(f.open_dates_url);
+  const L=[...all],bad=L.filter(l=>{const u=new URL(l);return !['https://waileaphoto.com','https://mauiminisession.com'].includes(u.origin)||/openBooking|startTime|step=/.test(u.search)||/^\/(pricing|checkout|pay)/.test(u.pathname)});
+  say('links',L.length,'barred',bad.length,bad.join(' '));say('pages linked:\n'+[...new Set(L.filter(l=>!/\.(webp|jpg|png)$/.test(l)).map(l=>l.split('?')[0]))].sort().join('\n'));
+ }
+ try{const r=await fetch(B+'/.well-known/openai-apps-challenge');say('ownership code',r.status)}catch(e){say('ownership code: not readable from here')}
+ say('DONE')}catch(e){say('FAILED',e.stack||e)}})();
+</script></body></html>
