@@ -1,0 +1,38 @@
+/* Wailea Photo — the Sessions & Pricing slideshow tile, for use on other pages (Dec 2026).
+   Same look as .sess in pricing-ed.css, scoped to .sess-tile so it never touches the rest of the page.
+   The slideshow itself runs from pricing-ed.js. */
+main .sess-tile{--ink:#24201c;--ink-dim:rgba(36,32,28,.74);--ink-faint:rgba(36,32,28,.2);
+  --serif:"Cormorant",Georgia,serif;--sc:"Jost",Arial,sans-serif;--ease:cubic-bezier(.22,.61,.36,1);
+  display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center;padding:8vh 6vw 10vh 4vw;
+  background:#fbf8f3;color:var(--ink);overflow-x:clip;scroll-margin-top:70px}
+.sess-tile .stage{position:relative;outline:none;min-width:0}
+.sess-tile .stage:focus-visible{outline:1px solid var(--ink-dim);outline-offset:10px}
+.sess-tile .frame{position:relative;height:min(74vh,760px)}
+.sess-tile .frame .g{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;
+  transform:scale(1.015);opacity:0;transition:opacity 1.1s var(--ease),transform 2.4s var(--ease);border-radius:2px;
+  box-shadow:0 2px 4px rgba(20,17,14,.18),0 18px 34px -8px rgba(20,17,14,.45),0 54px 80px -22px rgba(20,17,14,.6)}
+.sess-tile .frame .g.is-on{opacity:1;transform:scale(1)}
+.sess-tile .ctl{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:22px;font-family:var(--serif);font-weight:300;font-size:15px;letter-spacing:.12em;color:var(--ink-dim)}
+.sess-tile .ctl b{font-weight:400;color:var(--ink)}
+.sess-tile .ctl button{background:none;border:1px solid var(--ink-faint);color:var(--ink);width:42px;height:42px;padding:1px 6px;border-radius:50%;cursor:pointer;font:300 16px var(--serif);transition:background .3s,border-color .3s}
+.sess-tile .ctl button:hover{background:rgba(36,32,28,.12);border-color:var(--ink-dim)}
+main .sess-tile .txt h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.3vw,56px);line-height:1.04;letter-spacing:-.015em;text-transform:none;color:var(--ink)}
+main .sess-tile .txt h2 em{font-style:italic;font-size:.62em;color:var(--ink-dim);white-space:nowrap}
+.sess-tile .txt .meta{margin-top:14px;font-family:var(--sc);font-weight:500;font-size:12px;letter-spacing:.28em;color:var(--ink-dim);text-transform:uppercase}
+.sess-tile .txt .price{margin-top:26px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(30px,2.6vw,42px)}
+main .sess-tile .txt p{margin:14px 0 0;font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:400;font-size:17px;line-height:1.75;color:rgba(36,32,28,.88);max-width:46ch}
+main .sess-tile .txt p.note{font-size:15px;color:var(--ink-dim);padding-left:16px;border-left:1px solid rgba(168,134,90,.55)}
+.sess-tile .acts{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+main .sess-tile .btn{display:inline-block;padding:22px 38px;background:var(--ink);color:#fbf8f3;font-family:var(--sc);font-weight:400;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .35s,color .35s}
+main .sess-tile .btn:hover{background:var(--red);color:#fff}
+.sess-tile .ask{background:none;border:0;border-bottom:1px solid var(--ink-faint);color:var(--ink);font:italic 300 18px var(--serif);padding:4px 2px;cursor:pointer}
+.sess-tile .ask:hover{border-color:var(--ink)}
+.sess-tile .p-rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.sess-tile .p-rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  main .sess-tile{grid-template-columns:minmax(0,1fr);gap:34px;padding:6vh 6vw 9vh}
+  .sess-tile .frame{height:auto;aspect-ratio:1/1;max-height:70vh}
+  .sess-tile .ctl{margin-top:16px}
+}
+@media (max-width:760px){main .sess-tile .btn{width:100%;text-align:center;font-size:13px;font-weight:500;letter-spacing:.16em;padding:18px 20px}}
+@media (prefers-reduced-motion:reduce){.sess-tile .g,.sess-tile .p-rv{transition:none!important}}

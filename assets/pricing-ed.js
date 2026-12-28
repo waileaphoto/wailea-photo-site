@@ -32,7 +32,7 @@ document.querySelectorAll('.stage').forEach(st=>{
 /* reveal + lazy footer bg */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.p-rv').forEach(el=>io.observe(el));
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#exploreBg').style.backgroundImage='url(assets/home/golf-wedding.webp)';o.disconnect()}},{rootMargin:'150% 0px'}).observe($('#exploreBg'));
+if($('#exploreBg'))new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#exploreBg').style.backgroundImage='url(assets/home/golf-wedding.webp)';o.disconnect()}},{rootMargin:'150% 0px'}).observe($('#exploreBg'));
 
 
 (function(){const f=document.getElementById('mkt');if(!f)return;const tip=f.querySelector('.tip');
