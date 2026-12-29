@@ -96,6 +96,10 @@
   // the confirmation and day-of emails, and the text and time are stored with the booking.
   const WIND_POLICY_TEXT = T('I understand that if the wind conditions are not acceptable to me, I must let the photographer know before the session begins. Once the session begins, there are no refunds, during the session or after it has been completed.');
 
+  // Clients can leave one short request (Dec 28, 2026, Laurence). The booking engine holds
+  // the same limit (SPECIAL_REQUESTS_MAX_LENGTH in src/routes/bookings.js).
+  const SPECIAL_REQUESTS_MAX = 150;
+
   // Shown wherever the balance is mentioned, and on the date step too, so the payment
   // terms are never a surprise discovered at the card field.
   const CASH_DISCOUNT_NOTE = T('Pay the remaining balance at the end of your session in cash or by Zelle at no extra cost. Paying it by credit card or Venmo adds a $30 fee.');
@@ -619,6 +623,19 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.smsOptInCheckbox = el('input', { type: 'checkbox', checked: true });
 
       this.celebratingInput = el('input', { type: 'text', placeholder: T('Anniversary, Honeymoon, Maternity, Graduation… (optional)') });
+      // Optional note with a visible count, so nobody is cut off without knowing why.
+      this.specialRequestsInput = el('textarea', {
+        id: 'wbw-special-requests',
+        name: 'special-requests',
+        rows: '3',
+        maxlength: String(SPECIAL_REQUESTS_MAX),
+        autocomplete: 'off',
+        'aria-describedby': 'wbw-special-requests-count',
+        placeholder: T('Anything you would like us to know before your session'),
+        oninput: () => this.updateSpecialRequestsCount(),
+      });
+      this.specialRequestsCount = el('div', { id: 'wbw-special-requests-count', style: 'font-size:12px;line-height:1;color:#666;text-align:right;' }, []);
+      this.updateSpecialRequestsCount();
       this.floristContactCheckbox = el('input', {
         type: 'checkbox',
         onchange: () => { if (this.floristContactCheckbox.checked) this.trackStep('booking_florist_requested'); },
@@ -694,6 +711,12 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         this.quoteBox,
         this.floristRow,
         this.extrasDetails,
+        // In plain view, not inside the optional extras line, so clients see they can ask.
+        el('div', { class: 'wbw-field' }, [
+          el('label', { for: 'wbw-special-requests' }, [`${T('Notes or special requests')} (${T('optional')})`]),
+          this.specialRequestsInput,
+          this.specialRequestsCount,
+        ]),
         el('label', { class: 'wbw-policy-agree' }, [this.smsOptInCheckbox, ' ' + T('Text me a reminder with directions a few hours before my session.')]),
         el('div', { class: 'wbw-field' }, [
           this.policyBox,
@@ -714,6 +737,12 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         ])
       );
       return step;
+    }
+
+    updateSpecialRequestsCount() {
+      const used = this.specialRequestsInput.value.length;
+      this.specialRequestsCount.textContent = `${used} / ${SPECIAL_REQUESTS_MAX}`;
+      this.specialRequestsCount.style.fontWeight = used >= SPECIAL_REQUESTS_MAX ? '700' : '400';
     }
 
     buildPaymentStep() {
@@ -793,6 +822,8 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           : T('Leis, haku flower crowns and bouquets that look beautiful in photos. Tick the box and Mya will contact you. Needs 48 hours notice.')]),
       );
       this.celebratingInput.value = '';
+      this.specialRequestsInput.value = '';
+      this.updateSpecialRequestsCount();
       this.policyCheckbox.checked = false;
       this.windPolicyCheckbox.checked = false;
       if (this.addonsDetails) this.addonsDetails.open = false;
@@ -1614,11 +1645,12 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
             agreedToWindPolicy: this.windPolicyCheckbox.checked,
             windPolicyText: WIND_POLICY_TEXT,
             acknowledgedSunrisePunctuality: this.state.slug === 'sunrise-max' ? this.sunrisePunctualityCheckbox.checked : undefined,
-            // "How did you hear about us?" and the free-text notes box both left this form
-            // (Sept 2026). The first was a required field blocking Continue that UTM
-            // capture already answers more reliably; the second is now asked in the
-            // confirmation email, where people answer it far more willingly.
+            // "How did you hear about us?" left this form in Sept 2026: it was a required
+            // field blocking Continue that UTM capture already answers more reliably. The
+            // notes box left with it and came back, short and optional, on Dec 28, 2026.
             celebrating: this.celebratingInput.value || undefined,
+            // Always sent, even empty: someone who goes back and clears it means to clear it.
+            specialRequests: this.specialRequestsInput.value.trim(),
             floristContactRequested: this.floristContactCheckbox.checked,
             // Which language the client booked in, so confirmations can be sent in it.
             language: LANG,
