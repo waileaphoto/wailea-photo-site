@@ -100,7 +100,9 @@
   // terms are never a surprise discovered at the card field.
   const CASH_DISCOUNT_NOTE = T('Pay the remaining balance at the end of your session in cash or by Zelle at no extra cost. Paying it by credit card or Venmo adds a $30 fee.');
 
-  const GALLERY_PROMISE = T('Your edited gallery is delivered in under 48 hours — before you fly home.');
+  // Same delivery times as the FAQ and the confirmation email (Laurence, Dec 28, 2026).
+  const GALLERY_PROMISE = T('Your edited gallery is delivered within 24 to 72 hours.');
+  const WEDDING_GALLERY_PROMISE = T('Your edited gallery is delivered within 24 to 48 hours.');
 
   const FREE_HOLD_MINUTES = 30;
   const EMAIL_RE = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
@@ -537,10 +539,11 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       this.flexHint = el('button', { type: 'button', class: 'wbw-flex-hint', hidden: 'hidden', onclick: () => this.takeFlexDate() });
       this.holdWrap = this.buildHoldRow();
       const nextBtn = el('button', { class: 'wbw-btn', onclick: () => this.goToDetails() }, [T('Continue')]);
+      this.galleryPromise = el('div', { class: 'wbw-quote-note wbw-gallery-promise' }, [GALLERY_PROMISE]);
       step.append(
         this.scarcityNote, nav, this.dayGrid, this.calendarStatus, this.calendarEmpty,
         this.slotsWrap, this.datePriceNote, this.dateSummary, this.flexHint, this.conditionsNote, this.dateError, nextBtn, this.holdWrap,
-        el('div', { class: 'wbw-quote-note wbw-gallery-promise' }, [GALLERY_PROMISE]),
+        this.galleryPromise,
         el('div', { class: 'wbw-quote-note' }, [CASH_DISCOUNT_NOTE])
       );
       return step;
@@ -773,7 +776,9 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       // A booking link made for a party (e.g. by someone's AI assistant) arrives with its size.
       const wantedParty = Number(preselect?.partySize);
       if (Number.isInteger(wantedParty) && wantedParty >= 1 && wantedParty <= Number(this.partySizeInput.max)) this.partySizeInput.value = String(wantedParty);
-      this.partySizeHint.hidden = !(slug === 'wedding-elopement' || slug === 'elopement-photography');
+      const weddingSession = slug === 'wedding-elopement' || slug === 'elopement-photography';
+      this.partySizeHint.hidden = !weddingSession;
+      this.galleryPromise.textContent = weddingSession ? WEDDING_GALLERY_PROMISE : GALLERY_PROMISE;
       this.textConfirmCheckbox.checked = false;
       this.floristContactCheckbox.checked = false;
       const flowerSession = ['surprise-proposal', 'wedding-elopement', 'elopement-photography', 'babymoon', 'family-legacy'].includes(slug);
