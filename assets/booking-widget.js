@@ -91,6 +91,11 @@
   const POLICY_SUMMARY = T('Reschedule anytime before your session. Full session policies are included in your confirmation email.');
   const POLICY_URL = 'faq.html#session-policies';
 
+  // Its own required tick (Dec 28, 2026, Laurence): clients agree to speak up about wind
+  // before the session, because there are no refunds once it begins. The same words go in
+  // the confirmation and day-of emails, and the text and time are stored with the booking.
+  const WIND_POLICY_TEXT = T('I understand that if the wind conditions are not acceptable to me, I must let the photographer know before the session begins. Once the session begins, there are no refunds, during the session or after it has been completed.');
+
   // Shown wherever the balance is mentioned, and on the date step too, so the payment
   // terms are never a surprise discovered at the card field.
   const CASH_DISCOUNT_NOTE = T('Pay the remaining balance at the end of your session in cash or by Zelle at no extra cost. Paying it by credit card or Venmo adds a $30 fee.');
@@ -639,6 +644,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         el('a', { href: POLICY_URL, target: '_blank', rel: 'noopener' }, [T('Read them now')]),
       ]);
       this.policyCheckbox = el('input', { type: 'checkbox' });
+      this.windPolicyCheckbox = el('input', { type: 'checkbox' });
       this.textConfirmCheckbox = el('input', { type: 'checkbox' });
       this.textConfirmRow = el('label', { class: 'wbw-policy-agree' }, [
         this.textConfirmCheckbox,
@@ -695,6 +701,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
             this.policyCheckbox,
             ' ' + T('I agree to the session policies.') + ' ' + T('One of our team will be assigned to you, and your photographer will text you to confirm in case of any last-minute changes. Please have your phone charged and respond to their text — otherwise the photographer will assume you are a no-show.'),
           ]),
+          this.windPolicyRow = el('label', { class: 'wbw-policy-agree' }, [this.windPolicyCheckbox, ' ' + WIND_POLICY_TEXT]),
           this.sunrisePunctualityRow,
         ]),
         this.detailsError,
@@ -782,6 +789,7 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
       );
       this.celebratingInput.value = '';
       this.policyCheckbox.checked = false;
+      this.windPolicyCheckbox.checked = false;
       if (this.addonsDetails) this.addonsDetails.open = false;
       if (this.extrasDetails) this.extrasDetails.open = false;
       if (this.datePriceNote) this.datePriceNote.innerHTML = '';
@@ -1562,9 +1570,20 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
         return;
       }
       if (!this.policyCheckbox.checked) {
-        this.detailsError.textContent = T('Please agree to the session policies to continue.');
+        // Both missing: say so once, rather than stopping the same person twice.
+        const both = !this.windPolicyCheckbox.checked;
+        this.detailsError.textContent = both
+          ? T('Please tick both boxes above to continue: one for the session policies, one for wind and refunds.')
+          : T('Please agree to the session policies to continue.');
+        if (both) this.flagField(this.windPolicyRow, this.windPolicyCheckbox);
         this.flagField(this.policyRow, this.policyCheckbox);
         this.trackStep('booking_form_blocked', { reason: 'policies' }, 'blocked:policies');
+        return;
+      }
+      if (!this.windPolicyCheckbox.checked) {
+        this.detailsError.textContent = T('Please tick the wind and refund box to continue.');
+        this.flagField(this.windPolicyRow, this.windPolicyCheckbox);
+        this.trackStep('booking_form_blocked', { reason: 'wind_policy' }, 'blocked:wind_policy');
         return;
       }
       if (this.state.slug === 'sunrise-max' && !this.sunrisePunctualityCheckbox.checked) {
@@ -1587,6 +1606,8 @@ const DEPOSIT_CENTS_BY_SLUG = { 'sunrise-max': 2000, 'mini-morning': 2000, 'mini
           questionnaire: {
             agreedToPolicies: this.policyCheckbox.checked,
             acknowledgedTextConfirmation: this.policyCheckbox.checked,
+            agreedToWindPolicy: this.windPolicyCheckbox.checked,
+            windPolicyText: WIND_POLICY_TEXT,
             acknowledgedSunrisePunctuality: this.state.slug === 'sunrise-max' ? this.sunrisePunctualityCheckbox.checked : undefined,
             // "How did you hear about us?" and the free-text notes box both left this form
             // (Sept 2026). The first was a required field blocking Continue that UTM
