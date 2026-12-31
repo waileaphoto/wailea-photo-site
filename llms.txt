@@ -29,6 +29,8 @@ Starting prices; the exact price for a date, time and party size is shown in the
 
 Notes: The Large Family Legacy covers up to 10 people, then $50 per person. A Poetic Wedding in Maui is the all-inclusive wedding package, tax included, for any date: Native Hawaiian officiant, bouquet, leis and arch, 1.5 hours of photography, beach permit, General Liability Insurance and live streaming; $100 deposit. Elopement Photography is photography only, for couples with their own officiant. The Signature Wedding ($4,800, by inquiry) adds a second photographer, Kodak black & white film and three hours.
 
+Images delivered: the counts above are minimums. The typical half-hour gallery has 173 images (median of 155 client galleries from sessions of about half an hour, August to December 2026; all but one had 100 or more). How that compares with the published prices and image counts of fifteen Maui photographers, checked with Claude AI on 2026-12-31: https://waileaphoto.com/pricing
+
 ## Booking
 - Book online: https://waileaphoto.com/pricing - choose a date and time; a deposit reserves the session and the balance is due at the session.
 - Open dates and exact prices, no calendar needed: https://waileaphoto.com/open-dates - every bookable session with its next open dates, start times, price and a booking link for each time. Read this page to answer "is it available" or "how much on that date". One session at a time: https://waileaphoto.com/open-dates/first-half-sunset (also last-half-sunset, sunrise-max, turquoise-water, babymoon for maternity, surprise-proposal, family-legacy, wedding-elopement, elopement-photography); add ?month=YYYY-MM for a later month.
