@@ -46,6 +46,10 @@
   const noun = section.dataset.noun || 'sessions';
   const entity = section.dataset.entity || 'Photographer';
   const subject = section.dataset.subject || 'Maui session prices';
+  // data-ours="typical": our figure is a measured median of delivered galleries, not a
+  // published minimum, so it is worded that way and never written with a "+".
+  const typical = section.dataset.ours === 'typical';
+  const oursText = typical ? `typically ${us.images} images` : `${us.images}+`;
 
   // --- geometry ---------------------------------------------------------
   const PAD = { top: 26, right: 18, bottom: 34, left: 44 };
@@ -146,7 +150,7 @@
       if (cheaperUnpriced) {
         return `At ${fmt(budget)}, the only Maui ${noun} we found in reach don't publish how many ` +
           `edited images you receive, so they can't be compared here. The cheapest that does is ` +
-          `${fmt(minPrice)}. Ours is ${fmt(us.price)} for ${us.images}+.`;
+          `${fmt(minPrice)}. Ours is ${fmt(us.price)} for ${oursText}.`;
       }
       return `Nothing we found is published below ${fmt(budget)} — the lowest price on Maui we ` +
         `could find is ${fmt(cheapestOverall.price)}.`;
@@ -154,15 +158,19 @@
     const theirs = plotted.filter((r) => !r.isUs).length;
     if (!weFit) {
       if (!others.length) {
-        return `At ${fmt(budget)}, nothing published that includes photographs is in reach. Ours is ${fmt(us.price)} for ${us.images}+.`;
+        return `At ${fmt(budget)}, nothing published that includes photographs is in reach. Ours is ${fmt(us.price)} for ${oursText}.`;
       }
       const best = others.reduce((a, b) => (b.images > a.images ? b : a));
       return `At ${fmt(budget)}, ${others.length} of the ${theirs} other published ${noun} are in reach. ` +
         `The most edited images any of them includes is ${best.images}. ` +
-        `Ours is ${fmt(us.price)} for ${us.images}+.`;
+        `Ours is ${fmt(us.price)} for ${oursText}.`;
     }
     const bestOther = others.length ? others.reduce((a, b) => (b.images > a.images ? b : a)) : null;
     const lead = bestOther ? us.images - bestOther.images : null;
+    if (typical && bestOther) {
+      return `At ${fmt(budget)}, ${others.length} of the ${theirs} other published ${noun} are in reach, and so is ours. ` +
+        `The most edited images any of them publishes is ${bestOther.images}; our typical half-hour gallery is ${us.images}.`;
+    }
     let text = `At ${fmt(budget)}, ${others.length} of the ${theirs} other published ${noun} are in reach, and so is ours.`;
     if (bestOther && bestOther.images === 0) {
       text += ` None of them includes any photographs; ours includes ${us.images}+.`;
